@@ -26,6 +26,10 @@ import { LoadingComponent } from './Core/Components/Loading/loading.component';
 import { LoadingInterceptor } from './Core/Interceptors/loading.interceptor';
 import { IndexComponent } from './pages/Index';
 import { ProfileComponent } from './pages/Profile/profile.component';
+import { ArticleCategoryComponent } from './pages/ArticleCategory/article-category.component';
+import { ArticleCategoryFormComponent } from './pages/ArticleCategory/ArticleCategoryForm/article-category-form.component';
+import { ArticleComponent } from './pages/Article/article.component';
+import { ArticleFormComponent } from './pages/Article/ArticleForm/article-form.component';
 
 @NgModule({ 
     declarations: [
@@ -42,6 +46,10 @@ import { ProfileComponent } from './pages/Profile/profile.component';
         DashboardComponent,
         IndexComponent,
         ProfileComponent,
+        ArticleCategoryComponent,
+        ArticleCategoryFormComponent,
+        ArticleComponent,
+        ArticleFormComponent
         // PersianDatePickerComponent از اینجا حذف شد چون اکنون Standalone است
     ],
     bootstrap: [AppComponent], 

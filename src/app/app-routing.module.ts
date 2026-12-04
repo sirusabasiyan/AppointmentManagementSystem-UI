@@ -12,6 +12,8 @@ import { AppPermissions } from './Core/constants/app-permissions.constants';
 import { DashboardComponent } from './pages/dashboard/dashboard';
 import { IndexComponent } from './pages/Index';
 import { ProfileComponent } from './pages/Profile/profile.component';
+import { ArticleCategoryComponent } from './pages/ArticleCategory/article-category.component';
+import { ArticleComponent } from './pages/Article/article.component';
 
 const routes: Routes = [
   // صفحه لاگین (بدون گارد برای مهمان)
@@ -55,7 +57,18 @@ const routes: Routes = [
         canActivate: [permissionGuard],
         data: { permission: AppPermissions.Profile.View }
       },
-
+      {
+        path: 'ArticleCategory',
+        component: ArticleCategoryComponent,
+        canActivate: [permissionGuard],
+        data: { permission: AppPermissions.ArticleCategories.View }
+      },
+      {
+      path: 'Article',
+        component: ArticleComponent,
+        canActivate: [permissionGuard],
+        data: { permission: AppPermissions.Articles.View }
+      },
 
 
       // اگر کاربر آدرس /admin را به تنهایی در مرورگر زد:

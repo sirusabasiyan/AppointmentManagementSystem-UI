@@ -1,0 +1,113 @@
+<div
+  class="modal fade"
+  [id]="modalId"
+  tabindex="-1"
+  aria-labelledby="articleCategoryModalTitle"
+  aria-hidden="true"
+  dir="rtl"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow rounded-4">
+
+      <!-- هدر -->
+      <div class="modal-header border-0 pb-0 pt-4 px-4 d-flex align-items-start justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+          <div
+            class="p-2 rounded-3 bg-success-subtle text-success d-flex align-items-center justify-content-center"
+            style="width: 42px; height: 42px"
+          >
+            @if (!isEditMode) {
+              <!-- create icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                   class="bi bi-folder-plus" viewBox="0 0 16 16">
+                <path d="m.5 3 .04.87a1.99 1.99 0 0 0-.342 1.311l.637 7A2 2 0 0 0 2.826 14H9v-1H2.826a1 1 0 0 1-.995-.91l-.637-7A1 1 0 0 1 2.19 4h11.62a1 1 0 0 1 .996 1.09L14.54 8h1.005l.256-2.819A2 2 0 0 0 13.81 3H9.828a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 6.172 1H2.5a2 2 0 0 0-2 2m5.672-1a1 1 0 0 1 .707.293L7.586 3H2.19c-.24 0-.47.042-.683.12L1.5 2.98a1 1 0 0 1 1-.98h3.672z"/>
+                <path d="M13.5 9a.5.5 0 0 1 .5.5V11h1.5a.5.5 0 1 1 0 1H14v1.5a.5.5 0 1 1-1 0V12h-1.5a.5.5 0 0 1 0-1H13V9.5a.5.5 0 0 1 .5-.5"/>
+              </svg>
+            } @else {
+              <!-- edit icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                   class="bi bi-pencil-square" viewBox="0 0 16 16">
+                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293z"/>
+                <path d="M13.752 3.69 4.939 12.502a.5.5 0 0 1-.196.12l-2.414.805a.25.25 0 0 1-.316-.316l.805-2.414a.5.5 0 0 1 .12-.196L11.752 1.69z"/>
+                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+              </svg>
+            }
+          </div>
+
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="articleCategoryModalTitle">{{ modalTitle }}</h5>
+            <small class="text-muted">{{ modalSubtitle }}</small>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close m-0"
+          data-bs-dismiss="modal"
+          aria-label="بستن"
+          id="closeArticleCategoryModalBtn"
+        ></button>
+      </div>
+
+      <!-- بدنه -->
+      <form (ngSubmit)="onSubmit(f)" #f="ngForm" novalidate>
+        <div class="modal-body px-4 py-3">
+          <div class="row g-3">
+
+            <!-- عنوان -->
+            <div class="col-12">
+              <label class="form-label fw-semibold text-secondary small">
+                عنوان دسته‌بندی <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control py-2"
+                name="title"
+                placeholder="مثلاً مقالات آموزشی"
+                [(ngModel)]="model.title"
+                required
+                maxlength="100"
+                #titleCtrl="ngModel"
+                [ngClass]="{
+                  'is-invalid': titleCtrl.invalid && (titleCtrl.dirty || titleCtrl.touched || f.submitted)
+                }"
+              />
+              @if (titleCtrl.invalid && (titleCtrl.dirty || titleCtrl.touched || f.submitted)) {
+                <div class="invalid-feedback">
+                  @if (titleCtrl.errors?.['required']) { <span>عنوان دسته‌بندی الزامی است.</span> }
+                </div>
+              }
+            </div>
+
+            @if (errorMessage) {
+              <div class="col-12">
+                <div class="alert alert-danger py-2 px-3 small mb-0 rounded-3">
+                  {{ errorMessage }}
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- فوتر -->
+        <div class="modal-footer border-0 px-4 pb-4 pt-2">
+          <button type="button" class="btn btn-light px-4 py-2 text-secondary" data-bs-dismiss="modal">
+            انصراف
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-success px-4 py-2 fw-semibold shadow-sm"
+            [disabled]="!f.valid || isSubmitting"
+          >
+            @if (isSubmitting) {
+              <span class="spinner-border spinner-border-sm me-1"></span>
+            }
+            {{ submitText }}
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>

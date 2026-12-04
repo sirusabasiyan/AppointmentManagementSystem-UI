@@ -1,0 +1,211 @@
+<div
+  class="modal fade"
+  [id]="modalId"
+  tabindex="-1"
+  aria-labelledby="articleModalLabel"
+  aria-hidden="true"
+  dir="rtl"
+  data-bs-backdrop="static"
+>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow rounded-4">
+      <!-- هدر مودال -->
+      <div class="modal-header border-0 pb-0 pt-4 px-4 d-flex align-items-start justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+          <div
+            class="p-2 rounded-3 d-flex align-items-center justify-content-center"
+            [ngClass]="!isEditMode ? 'bg-primary-subtle text-primary' : 'bg-success-subtle text-success'"
+            style="width: 42px; height: 42px"
+          >
+            @if (!isEditMode) {
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-journal-plus" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M8 5.5a.5.5 0 0 1 .5.5v1.5H10a.5.5 0 0 1 0 1H8.5V10a.5.5 0 0 1-1 0V8.5H6a.5.5 0 0 1 0-1h1.5V6a.5.5 0 0 1 .5-.5z"/>
+                <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2z"/>
+                <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1z"/>
+              </svg>
+            } @else {
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
+                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293z"/>
+                <path d="M13.752 3.69 4.939 12.502a.5.5 0 0 1-.196.12l-2.414.805a.25.25 0 0 1-.316-.316l.805-2.414a.5.5 0 0 1 .12-.196L11.752 1.69z"/>
+                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+              </svg>
+            }
+          </div>
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="articleModalLabel">{{ modalTitle }}</h5>
+            <small class="text-muted">{{ modalSubtitle }}</small>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn-close m-0"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+          [id]="closeBtnId"
+        ></button>
+      </div>
+
+      <form #articleForm="ngForm" (ngSubmit)="submit(articleForm)" novalidate>
+        <div class="modal-body px-4 py-3">
+          <div class="row g-3">
+            
+            <!-- تصویر کاور مقاله -->
+            <div class="col-12 text-center mb-2">
+              <div class="avatar-wrapper position-relative d-inline-block">
+                <img
+                  [src]="coverDisplayUrl"
+                  class="rounded shadow-sm border cover-preview-img object-fit-cover"
+                  style="width: 180px; height: 100px;"
+                  alt="کاور مقاله"
+                />
+
+                <label
+                  [attr.for]="coverInputId"
+                  for="articleCoverFileInput"
+                  class="position-absolute bottom-0 end-0 bg-success text-white rounded-circle p-2 shadow avatar-edit-badge"
+                  title="انتخاب یا تغییر کاور"
+                  style="cursor: pointer;"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" class="bi bi-camera-fill" viewBox="0 0 16 16">
+                    <path d="M10.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
+                    <path d="M2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2zm.5 2a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm9 2.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"/>
+                  </svg>
+                </label>
+
+                @if (selectedCoverFile) {
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm rounded-circle position-absolute top-0 start-0 p-0 remove-avatar-btn"
+                    title="لغو انتخاب تصویر جدید"
+                    (click)="removeSelectedCover(coverFileInputRef)"
+                  >
+                    ✕
+                  </button>
+                }
+
+                <input
+                  #coverFileInputRef
+                  type="file"
+                  [id]="coverInputId"
+                  class="d-none"
+                  accept="image/png, image/jpeg, image/jpg, image/webp"
+                  (change)="onCoverSelected($event)"
+                />
+              </div>
+
+              <div class="small text-muted mt-2">
+                @if (selectedCoverFile) {
+                  <span class="text-success fw-semibold">{{ selectedCoverFile.name }} (آماده آپلود)</span>
+                } @else {
+                  <span>تصویر کاور مقاله (اختیاری - حداکثر ۵ مگابایت)</span>
+                }
+              </div>
+            </div>
+
+            <!-- عنوان مقاله -->
+            <div class="col-12">
+              <label class="form-label fw-semibold text-secondary small">
+                عنوان مقاله <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control py-2"
+                name="title"
+                [(ngModel)]="model.title"
+                #titleCtrl="ngModel"
+                required
+                maxlength="200"
+                [ngClass]="{ 'is-invalid': titleCtrl.invalid && (titleCtrl.dirty || titleCtrl.touched || articleForm.submitted) }"
+                placeholder="عنوان جذاب برای مقاله وارد کنید..."
+              />
+              @if (titleCtrl.invalid && (titleCtrl.dirty || titleCtrl.touched || articleForm.submitted)) {
+                <div class="invalid-feedback d-block small">
+                  @if (titleCtrl.errors?.['required']) {
+                    <span>عنوان مقاله الزامی است.</span>
+                  }
+                  @if (titleCtrl.errors?.['maxlength']) {
+                    <span>عنوان مقاله حداکثر ۲۰۰ کاراکتر است.</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- دسته‌بندی -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold text-secondary small">دسته‌بندی مقاله</label>
+                    <app-dropdown
+                    name="categoryGuid"
+                    [(ngModel)]="model.categoryGuid"
+                    [options]="categoryOptions"
+                    placeholder="انتخاب دسته‌بندی..."
+                    optionLabel="title"  
+                    optionValue="guid"  
+                    >
+                    </app-dropdown>
+
+            </div>
+
+            <!-- متن جایگزین تصویر (Alt) -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold text-secondary small">متن جایگزین تصویر (Alt)</label>
+              <input
+                type="text"
+                class="form-control py-2"
+                name="coverImageAlt"
+                [(ngModel)]="model.coverImageAlt"
+                maxlength="250"
+                placeholder="توضیح تصویر برای سئو..."
+              />
+            </div>
+
+            <!-- خلاصه مقاله -->
+            <div class="col-12">
+              <label class="form-label fw-semibold text-secondary small">خلاصه مقاله</label>
+              <textarea
+                class="form-control"
+                name="summary"
+                [(ngModel)]="model.summary"
+                rows="3"
+                maxlength="500"
+                placeholder="چکیده کوتاه یا خلاصه مقاله (حداکثر ۵۰۰ کاراکتر)..."
+              ></textarea>
+            </div>
+
+            <!-- متن اصلی مقاله -->
+            <div class="col-12">
+              <label class="form-label fw-semibold text-secondary small">متن مقاله</label>
+              <textarea
+                class="form-control"
+                name="content"
+                [(ngModel)]="model.content"
+                rows="6"
+                placeholder="متن کامل مقاله..."
+              ></textarea>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer border-0 px-4 pb-4 pt-2">
+          <button
+            type="button"
+            class="btn btn-light px-4 py-2 text-secondary"
+            data-bs-dismiss="modal"
+          >
+            انصراف
+          </button>
+          <button
+            type="submit"
+            class="btn btn-success px-4 py-2 fw-semibold shadow-sm text-white"
+            [disabled]="isSubmitting"
+          >
+            @if (isSubmitting) {
+              <span class="spinner-border spinner-border-sm me-1"></span>
+            }
+            {{ submitText }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

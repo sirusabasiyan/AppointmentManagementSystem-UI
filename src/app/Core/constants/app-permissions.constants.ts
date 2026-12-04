@@ -29,5 +29,20 @@ export const AppPermissions = {
   Profile: {
     View: 'Profile.View',
     Edit: 'Profile.Edit'
+  },
+
+  ArticleCategories: {
+    View: 'ArticleCategories.View',
+    Create: 'ArticleCategories.Create',
+    Edit: 'ArticleCategories.Edit',
+    Delete: 'ArticleCategories.Delete'
+  },
+
+  Articles: {
+    View: 'Articles.View',
+    Create: 'Articles.Create',
+    Edit: 'Articles.Edit',
+    Delete: 'Articles.Delete'
   }
+  
 };
