@@ -128,6 +128,33 @@
         </li>
       }
 
+         @if (permissionService.hasPermission(permissions.Galleries.View)) {
+            <li class="nav-item">
+              <a 
+                class="nav-link text-dark rounded d-flex align-items-center gap-2" 
+                routerLink="/admin/Gallery" 
+                routerLinkActive="active" 
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeSidebarOnMobile()">
+                <i class="pi pi-images"></i>
+                <span>نمونه کار ها</span>
+              </a>
+            </li>
+          }
+
+         @if (permissionService.hasPermission(permissions.GalleryCategories.View)) {
+            <li class="nav-item">
+              <a 
+                class="nav-link text-dark rounded d-flex align-items-center gap-2" 
+                routerLink="/admin/GalleryCategory" 
+                routerLinkActive="active" 
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeSidebarOnMobile()">
+                <i class="pi pi-images"></i>
+                <span>دسته بندی نمونه کار ها</span>
+              </a>
+            </li>
+          }
     </ul>
   </div>
 </aside>

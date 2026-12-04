@@ -14,6 +14,8 @@ import { IndexComponent } from './pages/Index';
 import { ProfileComponent } from './pages/Profile/profile.component';
 import { ArticleCategoryComponent } from './pages/ArticleCategory/article-category.component';
 import { ArticleComponent } from './pages/Article/article.component';
+import { GalleryComponent } from './pages/gallery/gallery.component';
+import { GalleryCategoryComponent } from './pages/GalleryCategory/gallery-category.component';
 
 const routes: Routes = [
   // صفحه لاگین (بدون گارد برای مهمان)
@@ -64,10 +66,24 @@ const routes: Routes = [
         data: { permission: AppPermissions.ArticleCategories.View }
       },
       {
-      path: 'Article',
+        path: 'Article',
         component: ArticleComponent,
         canActivate: [permissionGuard],
         data: { permission: AppPermissions.Articles.View }
+      },
+
+      {
+        path: 'Gallery',
+        component: GalleryComponent,
+        canActivate: [permissionGuard],
+        data: { permission: AppPermissions.Galleries.View }
+      },
+
+      {
+        path: 'GalleryCategory',
+        component: GalleryCategoryComponent,
+        canActivate: [permissionGuard],
+        data: { permission: AppPermissions.Galleries.View }
       },
 
 

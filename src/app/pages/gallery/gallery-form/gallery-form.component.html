@@ -1,0 +1,242 @@
+<div
+  class="modal fade"
+  [id]="modalId"
+  tabindex="-1"
+  aria-labelledby="galleryModalLabel"
+  aria-hidden="true"
+  dir="rtl"
+  data-bs-backdrop="static"
+>
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow rounded-4">
+      <div class="modal-header border-0 pb-0 pt-4 px-4 d-flex align-items-start justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+          <div
+            class="p-2 rounded-3 d-flex align-items-center justify-content-center"
+            [ngClass]="!isEditMode ? 'bg-primary-subtle text-primary' : 'bg-success-subtle text-success'"
+            style="width: 42px; height: 42px"
+          >
+            @if (!isEditMode) {
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+                <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/>
+              </svg>
+            } @else {
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293z"/>
+                <path d="M13.752 3.69 4.939 12.502a.5.5 0 0 1-.196.12l-2.414.805a.25.25 0 0 1-.316-.316l.805-2.414a.5.5 0 0 1 .12-.196L11.752 1.69z"/>
+                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+              </svg>
+            }
+          </div>
+
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="galleryModalLabel">{{ modalTitle }}</h5>
+            <small class="text-muted">اطلاعات نمونه‌کار و تصاویر آلبوم را وارد کنید</small>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close m-0"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+          [id]="closeBtnId"
+        ></button>
+      </div>
+
+      <form (ngSubmit)="onSubmit(f)" #f="ngForm" novalidate>
+        <div class="modal-body px-4 py-3">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small text-secondary">
+                عنوان نمونه‌کار <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control rounded-3 py-2"
+                [(ngModel)]="model.title"
+                name="title"
+                required
+                maxlength="200"
+                #titleCtrl="ngModel"
+                placeholder="مثلاً: طراحی و اجرای دکوراسیون داخلی"
+                [ngClass]="{'is-invalid': titleCtrl.invalid && (titleCtrl.dirty || titleCtrl.touched || f.submitted)}"
+              />
+              @if (titleCtrl.invalid && (titleCtrl.dirty || titleCtrl.touched || f.submitted)) {
+                <div class="invalid-feedback small">وارد کردن عنوان نمونه‌کار الزامی است.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small text-secondary">
+                دسته‌بندی <span class="text-danger">*</span>
+              </label>
+              <select
+                class="form-select rounded-3 py-2"
+                [(ngModel)]="model.categoryGuid"
+                name="categoryGuid"
+                required
+                #catCtrl="ngModel"
+                [ngClass]="{'is-invalid': catCtrl.invalid && (catCtrl.dirty || catCtrl.touched || f.submitted)}"
+              >
+                <option value="" disabled>انتخاب دسته‌بندی...</option>
+                @for (cat of categories; track cat.guid) {
+                  <option [value]="cat.guid">{{ cat.title }}</option>
+                }
+              </select>
+              @if (catCtrl.invalid && (catCtrl.dirty || catCtrl.touched || f.submitted)) {
+                <div class="invalid-feedback small">انتخاب دسته‌بندی الزامی است.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small text-secondary">ترتیب نمایش</label>
+              <input
+                type="number"
+                class="form-control rounded-3 py-2"
+                [(ngModel)]="model.displayOrder"
+                name="displayOrder"
+              />
+            </div>
+
+            <div class="col-md-6 d-flex align-items-center pt-md-4">
+              <div class="form-check form-switch mt-2">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="isActiveCheck"
+                  [(ngModel)]="model.isActive"
+                  name="isActive"
+                />
+                <label class="form-check-label fw-semibold small text-secondary ms-2" for="isActiveCheck">
+                  فعال و قابل نمایش در سایت
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-semibold small text-secondary">توضیحات</label>
+              <textarea
+                class="form-control rounded-3"
+                rows="3"
+                [(ngModel)]="model.description"
+                name="description"
+                placeholder="توضیحات تکمیلی درباره نمونه‌کار..."
+              ></textarea>
+            </div>
+
+<div class="col-12">
+  <label class="form-label fw-semibold small text-secondary">
+    تصاویر آلبوم (حداکثر ۱۰ تصویر)
+  </label>
+
+  <input
+    #imageFilesInput
+    type="file"
+    accept="image/*"
+    multiple
+    hidden
+    (change)="onImageFilesSelected($event)"
+  />
+
+  <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
+    <small class="text-muted">
+      فرمت‌های تصویری مجاز؛ حداکثر ۱۰ تصویر
+    </small>
+
+    <button
+      type="button"
+      class="btn btn-outline-success d-inline-flex align-items-center gap-2"
+      [disabled]="!canAddMoreImages"
+      (click)="imageFilesInput.click()"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        fill="currentColor"
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2z"
+        />
+      </svg>
+
+      <span>انتخاب تصویر از سیستم</span>
+    </button>
+  </div>
+
+@if (existingImageUrls.length || selectedImageFiles.length) {
+  <div class="border rounded-3 p-2 d-flex flex-wrap gap-2 mt-3">
+    @for (imageUrl of existingImageUrls; track $index) {
+      <div class="position-relative">
+        <img
+          [src]="getExistingImageUrl(imageUrl)"
+          alt="پیش‌نمایش تصویر"
+          class="rounded border"
+          style="width: 90px; height: 90px; object-fit: cover"
+        />
+
+        <button
+          type="button"
+          class="image-remove-button"
+          aria-label="حذف تصویر قبلی"
+          title="حذف تصویر"
+          (click)="removeExistingImage($index)"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+    }
+
+    @for (item of selectedImageFiles; track $index) {
+      <div class="position-relative">
+        <img
+          [src]="item.previewUrl"
+          alt="پیش‌نمایش تصویر جدید"
+          class="rounded border"
+          style="width: 90px; height: 90px; object-fit: cover"
+        />
+
+        <button
+          type="button"
+          class="image-remove-button"
+          aria-label="حذف تصویر جدید"
+          title="حذف تصویر"
+          (click)="removeSelectedImage($index)"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+    }
+  </div>
+}
+
+</div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer border-0 px-4 pb-4 pt-2">
+          <button type="button" class="btn btn-light px-4 py-2 text-secondary rounded-3" data-bs-dismiss="modal">
+            انصراف
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-success px-4 py-2 fw-semibold rounded-3 shadow-sm text-white d-flex align-items-center gap-2"
+            [disabled]="!f.valid || isSubmitting"
+          >
+            @if (isSubmitting) {
+              <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            }
+            <span>{{ submitText }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

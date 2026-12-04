@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'app-generic-table',
+    standalone: true,
     imports: [CommonModule],
     templateUrl: './generic-table.component.html',
     styleUrls: ['./generic-table.component.scss']

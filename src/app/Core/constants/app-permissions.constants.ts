@@ -43,6 +43,19 @@ export const AppPermissions = {
     Create: 'Articles.Create',
     Edit: 'Articles.Edit',
     Delete: 'Articles.Delete'
-  }
+  },
+
+  Galleries: {
+    View: 'Galleries.View',
+    Create: 'Galleries.Create',
+    Edit: 'Galleries.Edit',
+    Delete: 'Galleries.Delete',
+  },
   
+  GalleryCategories: {
+    View: 'GalleryCategories.View',
+    Create: 'GalleryCategories.Create',
+    Edit: 'GalleryCategories.Edit',
+    Delete: 'GalleryCategories.Delete',
+  },
 };
