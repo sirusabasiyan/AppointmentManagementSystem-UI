@@ -58,4 +58,12 @@ export const AppPermissions = {
     Edit: 'GalleryCategories.Edit',
     Delete: 'GalleryCategories.Delete',
   },
+
+  Comments : {
+    View: 'Comments.View',
+    Create: 'Comments.Create',
+    Edit: 'Comments.Edit',
+    Delete: 'Comments.Delete',
+    ChangeStatus: 'Comments.ChangeStatus'
+  },
 };

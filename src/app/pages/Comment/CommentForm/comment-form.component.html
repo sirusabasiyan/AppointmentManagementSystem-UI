@@ -1,0 +1,104 @@
+<div
+  class="modal fade"
+  [id]="modalId"
+  tabindex="-1"
+  aria-labelledby="commentModalLabel"
+  aria-hidden="true"
+  dir="rtl"
+  data-bs-backdrop="static"
+>
+  <div class="modal-dialog modal-md modal-dialog-centered">
+    <div class="modal-content border-0 shadow rounded-4">
+      <!-- هدر مودال -->
+      <div class="modal-header border-0 pb-0 pt-4 px-4 d-flex align-items-start justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+          <div
+            class="p-2 rounded-3 d-flex align-items-center justify-content-center bg-primary-subtle text-primary"
+            style="width: 42px; height: 42px"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-reply-fill" viewBox="0 0 16 16">
+              <path d="M5.921 11.9 1.353 8.62a.72.72 0 0 1 0-1.238L5.921 4.1A.716.716 0 0 1 7 4.619V6c4.418 0 8.028 3.582 8.028 8 0 .428-.035.85-.102 1.26-.269-.742-.68-1.423-1.218-1.996C12.44 12.01 10.334 11 7 11v1.381c0 .53-.598.819-1.079.519z"/>
+            </svg>
+          </div>
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="commentModalLabel">{{ modalTitle }}</h5>
+            <small class="text-muted">{{ modalSubtitle }}</small>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn-close m-0"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+          [id]="closeBtnId"
+        ></button>
+      </div>
+
+      <form #commentForm="ngForm" (ngSubmit)="submit(commentForm)" novalidate>
+        <div class="modal-body px-4 py-3">
+          <div class="row g-3">
+            
+            <!-- نمایش نظر کاربر مبنا -->
+            @if (parentComment) {
+              <div class="col-12">
+                <div class="p-3 rounded-3 bg-light border">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-bold small text-dark">{{ parentComment.authorName || 'کاربر' }}</span>
+                    <small class="text-muted">{{ parentComment.created | date:'short' }}</small>
+                  </div>
+                  <p class="text-secondary small mb-0">{{ parentComment.text }}</p>
+                </div>
+              </div>
+            }
+
+            <!-- متن پاسخ -->
+            <div class="col-12">
+              <label class="form-label fw-semibold text-secondary small">
+                متن پاسخ <span class="text-danger">*</span>
+              </label>
+              <textarea
+                class="form-control"
+                name="text"
+                [(ngModel)]="model.text"
+                #textCtrl="ngModel"
+                required
+                rows="4"
+                maxlength="2000"
+                placeholder="متن پاسخ خود را به دیدگاه وارد نمایید..."
+                [ngClass]="{ 'is-invalid': textCtrl.invalid && (textCtrl.dirty || textCtrl.touched || commentForm.submitted) }"
+              ></textarea>
+              @if (textCtrl.invalid && (textCtrl.dirty || textCtrl.touched || commentForm.submitted)) {
+                <div class="invalid-feedback d-block small">
+                  @if (textCtrl.errors?.['required']) {
+                    <span>وارد کردن متن پاسخ الزامی است.</span>
+                  }
+                </div>
+              }
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer border-0 px-4 pb-4 pt-2">
+          <button
+            type="button"
+            class="btn btn-light px-4 py-2 text-secondary"
+            data-bs-dismiss="modal"
+          >
+            انصراف
+          </button>
+          <button
+            type="submit"
+            class="btn btn-success px-4 py-2 fw-semibold shadow-sm text-white"
+            [disabled]="isSubmitting"
+          >
+            @if (isSubmitting) {
+              <span class="spinner-border spinner-border-sm me-1"></span>
+            }
+            ثبت پاسخ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

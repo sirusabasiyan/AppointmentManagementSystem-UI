@@ -155,6 +155,21 @@
               </a>
             </li>
           }
+
+         @if (permissionService.hasPermission(permissions.Comments.View)) {
+            <li class="nav-item">
+              <a 
+                class="nav-link text-dark rounded d-flex align-items-center gap-2" 
+                routerLink="/admin/Comment" 
+                routerLinkActive="active" 
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeSidebarOnMobile()">
+                <i class="pi pi-images"></i>
+                <span>نظرات</span>
+              </a>
+            </li>
+          }
+          
     </ul>
   </div>
 </aside>

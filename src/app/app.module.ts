@@ -51,6 +51,8 @@ import { GalleryComponent } from './pages/gallery/gallery.component';
 import { GalleryFormComponent } from './pages/gallery/gallery-form/gallery-form.component';
 import { GalleryCategoryComponent } from './pages/GalleryCategory/gallery-category.component';
 import { GalleryCategoryFormComponent } from './pages/GalleryCategory/GalleryCategoryForm/gallery-category-form.component';
+import { CommentComponent } from './pages/Comment/comment.component';
+import { CommentFormComponent } from './pages/Comment/CommentForm/comment-form.component';
 
 @NgModule({
   declarations: [
@@ -74,7 +76,9 @@ import { GalleryCategoryFormComponent } from './pages/GalleryCategory/GalleryCat
     GalleryComponent,
     GalleryFormComponent,
     GalleryCategoryComponent,
-    GalleryCategoryFormComponent
+    GalleryCategoryFormComponent,
+    CommentComponent,
+    CommentFormComponent
   ],
   imports: [
     BrowserModule,

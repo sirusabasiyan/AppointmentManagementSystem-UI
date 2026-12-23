@@ -16,7 +16,7 @@ declare const bootstrap: any;
     '../../../assets/medic-care/css/owl.carousel.min.css',
     '../../../assets/medic-care/css/owl.theme.default.min.css',
     '../../../assets/medic-care/css/templatemo-medic-care.css',
-    './index.scss'
+    './index.css'
   ],
   encapsulation: ViewEncapsulation.None,
   standalone: false

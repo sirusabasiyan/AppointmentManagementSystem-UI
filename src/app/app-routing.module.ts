@@ -16,6 +16,7 @@ import { ArticleCategoryComponent } from './pages/ArticleCategory/article-catego
 import { ArticleComponent } from './pages/Article/article.component';
 import { GalleryComponent } from './pages/gallery/gallery.component';
 import { GalleryCategoryComponent } from './pages/GalleryCategory/gallery-category.component';
+import { CommentComponent } from './pages/Comment/comment.component';
 
 const routes: Routes = [
   // صفحه لاگین (بدون گارد برای مهمان)
@@ -84,6 +85,13 @@ const routes: Routes = [
         component: GalleryCategoryComponent,
         canActivate: [permissionGuard],
         data: { permission: AppPermissions.Galleries.View }
+      },
+
+      {
+        path: 'Comment',
+        component: CommentComponent,
+        canActivate: [permissionGuard],
+        data: { permission: AppPermissions.Comments.View }
       },
 
 
