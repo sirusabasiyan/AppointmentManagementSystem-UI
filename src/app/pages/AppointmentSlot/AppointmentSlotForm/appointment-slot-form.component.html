@@ -1,0 +1,115 @@
+<div class="modal fade" [id]="modalId" tabindex="-1" aria-hidden="true" dir="rtl" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      
+      <div class="modal-header border-0 pb-0 pt-4 px-4 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-primary-subtle text-primary p-2 rounded-3">🗓️</span>
+          <div>
+            <h5 class="modal-title fw-bold mb-0">چینش و باز کردن نوبت‌های روز</h5>
+            <small class="text-muted">تاریخ شمسی و ساعت شروع را مشخص کنید و با کلیک روی خدمات، نوبت‌ها را پشت‌سرهم بچینید.</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close m-0" data-bs-dismiss="modal" [id]="closeBtnId"></button>
+      </div>
+
+      <div class="modal-body px-4 py-3">
+        
+        <!-- سطر تنظیمات اولیه (تاریخ شمسی و ساعت شروع) -->
+        <div class="row g-3 bg-light p-3 rounded-3 mb-3 border align-items-end">
+            <div class="col-md-6">
+            <label class="form-label fw-semibold small text-secondary">تاریخ پذیرش (شمسی)</label>
+            <app-persian-date-picker
+                [label]="''"
+                [(ngModel)]="slotDate"
+                name="slotDate">
+            </app-persian-date-picker>
+            </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold small text-secondary">ساعت شروع اولین نوبت</label>
+            <input type="time" class="form-control text-center" [(ngModel)]="startWorkTime" (change)="onStartWorkTimeChange()" />
+          </div>
+        </div>
+
+        <!-- دکمه‌های خدمات پزشک -->
+        <div class="mb-3">
+          <label class="form-label fw-bold small text-dark d-block">
+            انتخاب خدمت برای افزودن به نوبت بعدی 
+            <span class="badge bg-secondary-subtle text-secondary font-monospace ms-2">نوبت بعدی از ساعت: {{ nextAvailableTime }}</span>
+          </label>
+          <div class="d-flex flex-wrap gap-2">
+            @for (prof of professionOptions; track prof.guid) {
+              <button
+                type="button"
+                class="btn btn-outline-primary d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-sm"
+                (click)="addProfessionSlot(prof)"
+              >
+                <span>➕</span>
+                <span class="fw-semibold">{{ prof.title }}</span>
+                <span class="badge bg-primary text-white rounded-pill">{{ prof.durationMinutes }} دقیقه</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- جدول موقت و پیش‌نویس نوبت‌های چیده شده -->
+        <div class="table-responsive border rounded-3 mt-3" style="max-height: 250px; overflow-y: auto;">
+          <table class="table table-hover table-sm align-middle text-center mb-0">
+            <thead class="table-light small text-secondary sticky-top">
+              <tr>
+                <th>#</th>
+                <th>عنوان خدمت</th>
+                <th>مدت</th>
+                <th>بازه زمانی نوبت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (slot of draftSlots; track $index) {
+                <tr>
+                  <td>{{ $index + 1 }}</td>
+                  <td class="fw-semibold text-primary">{{ slot.professionTitle }}</td>
+                  <td>{{ slot.durationMinutes }} دقیقه</td>
+                  <td>
+                    <span class="badge bg-light text-dark border font-monospace px-2 py-1">
+                      {{ slot.startTime }} تا {{ slot.endTime }}
+                    </span>
+                  </td>
+                  <td>
+                    <button type="button" class="btn btn-sm btn-link text-danger p-0" (click)="removeDraftSlot($index)" title="حذف این نوبت">
+                      ✕
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="py-4 text-muted small">
+                    هنوز نوبتی اضافه نشده است. روی دکمه‌های خدمات بالا کلیک کنید.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="modal-footer border-0 px-4 pb-4">
+        <button type="button" class="btn btn-light px-4 py-2" data-bs-dismiss="modal">انصراف</button>
+        <button
+          type="button"
+          class="btn btn-success px-4 py-2 fw-semibold shadow-sm text-white"
+          [disabled]="isSubmitting || draftSlots.length === 0"
+          (click)="submitBatch()"
+        >
+          @if (isSubmitting) {
+            <span class="spinner-border spinner-border-sm me-1"></span>
+          }
+          ثبت نهایی تمام نوبت‌های روز ({{ draftSlots.length }} نوبت)
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

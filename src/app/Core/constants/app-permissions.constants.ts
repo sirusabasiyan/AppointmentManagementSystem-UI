@@ -66,4 +66,20 @@ export const AppPermissions = {
     Delete: 'Comments.Delete',
     ChangeStatus: 'Comments.ChangeStatus'
   },
+
+  Professions: {
+    View: 'Professions.View',
+    Create: 'Professions.Create',
+    Edit: 'Professions.Edit',
+    Delete: 'Professions.Delete',
+    ManageAllProfiles: 'Professions.ManageAllProfiles'
+  },
+
+  AppointmentSlots: {
+    View: 'AppointmentSlots.View',
+    Create: 'AppointmentSlots.Create',
+    Edit: 'AppointmentSlots.Edit',
+    Delete: 'AppointmentSlots.Delete',
+    ManageAllProfiles: 'AppointmentSlots.ManageAllProfiles'
+  },
 };

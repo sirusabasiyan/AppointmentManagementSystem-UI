@@ -169,7 +169,48 @@
               </a>
             </li>
           }
-          
+
+          @if (permissionService.hasPermission(permissions.Professions.View)) {
+            <li class="nav-item">
+              <a 
+                class="nav-link text-dark rounded d-flex align-items-center gap-2" 
+                routerLink="/admin/Profession" 
+                routerLinkActive="active" 
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeSidebarOnMobile()">
+                <i class="pi pi-images"></i>
+                <span>حرفه ها</span>
+              </a>
+            </li>
+          }
+
+          @if (permissionService.hasPermission(permissions.AppointmentSlots.View)) {
+            <li class="nav-item">
+              <a 
+                class="nav-link text-dark rounded d-flex align-items-center gap-2" 
+                routerLink="/admin/AppointmentSlot" 
+                routerLinkActive="active" 
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeSidebarOnMobile()">
+                <i class="pi pi-images"></i>
+                <span>زمان بندی نوبت ها</span>
+              </a>
+            </li>
+          }
+
+          @if (permissionService.hasPermission(permissions.Appointments.View)) {
+            <li class="nav-item">
+              <a 
+                class="nav-link text-dark rounded d-flex align-items-center gap-2" 
+                routerLink="/admin/Appointment" 
+                routerLinkActive="active" 
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="closeSidebarOnMobile()">
+                <i class="pi pi-images"></i>
+                <span>پنل نوبت ها</span>
+              </a>
+            </li>
+          }
     </ul>
   </div>
 </aside>

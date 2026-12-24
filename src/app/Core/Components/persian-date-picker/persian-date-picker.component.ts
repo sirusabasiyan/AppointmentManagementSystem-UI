@@ -87,47 +87,60 @@ export class PersianDatePickerComponent implements ControlValueAccessor, OnInit,
     return null;
   }
 
-  /** تبدیل تاریخ شمسی به میلادی (الگوریتم استاندارد جلالی) */
-  private jalaliToGregorian(jy: number, jm: number, jd: number): string {
-    let gy = jy <= 979 ? 621 : 1600;
-    jy -= jy <= 979 ? 0 : 979;
+  /** تبدیل استاندارد و دقیق تاریخ شمسی به میلادی (YYYY-MM-DD) */
+  private jalaliToGregorian(j_y: number, j_m: number, j_d: number): string {
+    let jy = j_y - 979;
+    let jm = j_m - 1;
+    let jd = j_d - 1;
 
-    const jm0 = jm - 1;
-    let days =
-      365 * jy +
-      Math.floor(jy / 33) * 8 +
-      Math.floor(((jy % 33) + 3) / 4) +
-      78 + jd +
-      (jm0 < 7 ? jm0 * 31 : Math.floor(jm0 / 2) * 30 + (jm0 % 2 ? 31 : 30) - 31);
+    let j_day_no = 365 * jy + Math.floor(jy / 33) * 8 + Math.floor(((jy % 33) + 3) / 4);
+    for (let i = 0; i < jm; ++i) {
+      j_day_no += (i < 6) ? 31 : 30;
+    }
+    j_day_no += jd;
 
-    gy += 400 * Math.floor(days / 146097);
-    days %= 146097;
+    let g_day_no = j_day_no + 79;
 
-    if (days > 36524) {
-      gy += 100 * Math.floor(--days / 36524);
-      days %= 36524;
-      if (days >= 365) days++;
+    let gy = 1600 + 400 * Math.floor(g_day_no / 146097); /* 146097 = 365*400 + 400/4 - 400/100 + 400/400 */
+    g_day_no = g_day_no % 146097;
+
+    let leap = true;
+    if (g_day_no >= 36525) { /* 36525 = 365*100 + 100/4 */
+      g_day_no--;
+      gy += 100 * Math.floor(g_day_no / 36524); /* 36524 = 365*100 + 100/4 - 100/100 */
+      g_day_no = g_day_no % 36524;
+
+      if (g_day_no >= 365) {
+        g_day_no++;
+      } else {
+        leap = false;
+      }
     }
 
-    gy += 4 * Math.floor(days / 1461);
-    days %= 1461;
+    gy += 4 * Math.floor(g_day_no / 1461); /* 1461 = 365*4 + 4/4 */
+    g_day_no %= 1461;
 
-    if (days > 365) {
-      gy += Math.floor((days - 1) / 365);
-      days = (days - 1) % 365;
+    if (g_day_no >= 366) {
+      leap = false;
+      g_day_no--;
+      gy += Math.floor(g_day_no / 365);
+      g_day_no = g_day_no % 365;
     }
 
-    let gd = days + 1;
-    const leap = (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0;
-    const monthDays = [0, 31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-
+    const g_days_in_month = [31, (leap ? 29 : 28), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     let gm = 0;
-    for (gm = 1; gm <= 12 && gd > monthDays[gm]; gm++) {
-      gd -= monthDays[gm];
+    while (gm < 12 && g_day_no >= g_days_in_month[gm]) {
+      g_day_no -= g_days_in_month[gm];
+      gm++;
     }
 
-    return this.formatDate(new Date(gy, gm - 1, gd));
+    const gd = g_day_no + 1;
+    const gMonth = String(gm + 1).padStart(2, '0');
+    const gDay = String(gd).padStart(2, '0');
+
+    return `${gy}-${gMonth}-${gDay}`;
   }
+
 
   private formatDate(date: Date): string {
     const year = date.getFullYear();

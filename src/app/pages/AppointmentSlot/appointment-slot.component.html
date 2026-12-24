@@ -1,0 +1,125 @@
+<div class="container-fluid py-4" dir="rtl">
+  <div class="row">
+    <div class="col-12">
+      
+      <!-- جدول جنریک نوبت‌ها -->
+      <app-generic-table
+        [title]="'مدیریت زمان‌های حضور و نوبت‌دهی'"
+        [subtitle]="'تعریف، زمان‌بندی و پایش وضعیت رزرو نوبت‌های بیماران'"
+        [columns]="columns"
+        [items]="slots"
+        [pageSize]="15"
+        [emptyText]="'هیچ نوبتی در این بازه تعریف نشده است.'"
+        [emptyHint]="'می‌توانید با دکمه «تعریف نوبت جدید» به سادگی زمان‌های حضور خود را ثبت نمایید.'"
+      >
+        <!-- اکشن‌های بالای جدول (فیلتر روز شمسی + دکمه افزودن) -->
+        <ng-template #headerActions>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            
+            <!-- فیلتر تاریخ شمسی -->
+            <div class="d-flex align-items-center gap-1 bg-white border rounded-3 px-2 py-1 shadow-sm" style="min-width: 220px;">
+              <small class="text-muted fw-semibold">فیلتر تاریخ:</small>
+              <app-persian-date-picker
+                [(ngModel)]="filterDate"
+                (ngModelChange)="onFilterDateChange()"
+                placeholder="همه روزها"
+              ></app-persian-date-picker>
+              @if (filterDate) {
+                <button
+                  type="button"
+                  class="btn btn-sm btn-link text-danger p-0 text-decoration-none"
+                  (click)="clearDateFilter()"
+                  title="پاک کردن فیلتر تاریخ"
+                >
+                  ✕
+                </button>
+              }
+            </div>
+
+            <!-- دکمه تعریف نوبت -->
+            <button
+              type="button"
+              class="btn btn-success d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold rounded-3 shadow-sm"
+              data-bs-toggle="modal"
+              data-bs-target="#appointmentSlotModal"
+              (click)="openCreateModal()"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-calendar-plus" viewBox="0 0 16 16">
+                <path d="M8 7a.5.5 0 0 1 .5.5V9H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V10H6a.5.5 0 0 1 0-1h1.5V7.5A.5.5 0 0 1 8 7"/>
+                <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
+              </svg>
+              <span>تعریف نوبت جدید</span>
+            </button>
+
+          </div>
+        </ng-template>
+
+        <!-- سطرهای جدول -->
+        <ng-template #rowTemplate let-item>
+          
+          <!-- تاریخ نوبت به صورت شمسی -->
+          <td class="align-middle py-2 px-2">
+            <span class="badge bg-light text-dark border px-2 py-1 font-monospace">
+              {{ toJalali(item.slotDate) }}
+            </span>
+          </td>
+
+          <!-- بازه ساعت به شکل شیک و واضح -->
+          <td class="align-middle py-2 px-2">
+            <div class="d-inline-flex align-items-center gap-2 bg-light px-2 py-1 rounded-2 border">
+              <span class="text-success fw-bold font-monospace">{{ item.startTime.substring(0, 5) }}</span>
+              <span class="text-muted small">تا</span>
+              <span class="text-danger fw-bold font-monospace">{{ item.endTime.substring(0, 5) }}</span>
+            </div>
+          </td>
+
+          <!-- نوع خدمت -->
+          <td class="align-middle py-2 px-2">
+            <span class="fw-semibold text-secondary">{{ item.professionTitle }}</span>
+          </td>
+
+          <!-- وضعیت رزرو -->
+          <td class="align-middle py-2 px-2">
+            @if (item.isReserved) {
+              <span class="badge bg-danger-subtle text-danger px-2 py-1 border border-danger-subtle">
+                🔴 رزرو شده (بیمار)
+              </span>
+            } @else {
+              <span class="badge bg-success-subtle text-success px-2 py-1 border border-success-subtle">
+                🟢 آزاد / آماده رزرو
+              </span>
+            }
+          </td>
+
+          <!-- عملیات -->
+          <td class="align-middle text-center py-2 px-1">
+            <div class="d-inline-flex align-items-center gap-1">
+              <!-- دکمه حذف -->
+              <button
+                type="button"
+                class="btn btn-sm btn-light text-danger border-0 p-1 rounded-2"
+                [disabled]="item.isReserved"
+                (click)="deleteSlot(item)"
+                [title]="item.isReserved ? 'نوبت رزرو شده قابل حذف نیست' : 'حذف نوبت'"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" class="bi bi-trash3" viewBox="0 0 16 16">
+                  <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </ng-template>
+      </app-generic-table>
+
+    </div>
+  </div>
+</div>
+
+<!-- کامپوننت فرم مودال -->
+<app-appointment-slot-form
+  [profileGuid]="currentProfileGuid"
+  [professionOptions]="professionOptions"
+  modalId="appointmentSlotModal"
+  (saved)="onFormSaved()"
+  (operationError)="showError($event)"
+></app-appointment-slot-form>

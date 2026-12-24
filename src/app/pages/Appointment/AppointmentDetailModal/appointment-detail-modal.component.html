@@ -1,0 +1,48 @@
+<div class="modal fade" [id]="modalId" tabindex="-1" aria-hidden="true" dir="rtl">
+  <div class="modal-dialog modal-md modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-header border-0 pb-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+        <h5 class="modal-title fw-bold">جزئیات نوبت بیمار</h5>
+        <button type="button" class="btn-close m-0" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body px-4 py-3" *ngIf="appointment">
+        <div class="bg-light p-3 rounded-3 mb-3 border">
+          <div class="row g-2 small">
+            <div class="col-6">
+              <span class="text-muted">کد رهگیری:</span>
+              <strong class="font-monospace text-primary ms-1">{{ appointment.trackingCode }}</strong>
+            </div>
+            <div class="col-6">
+              <span class="text-muted">نام بیمار:</span>
+              <strong class="ms-1">{{ appointment.patientName || 'کاربر سیستم' }}</strong>
+            </div>
+            <div class="col-6">
+              <span class="text-muted">شماره همراه:</span>
+              <strong class="font-monospace ms-1">{{ appointment.patientMobile }}</strong>
+            </div>
+            <div class="col-6">
+              <span class="text-muted">تاریخ و ساعت:</span>
+              <strong class="ms-1 font-monospace">{{ toJalali(appointment.appointmentDate) }} ({{ appointment.startTime?.substring(0, 5) }})</strong>
+            </div>
+            <div class="col-12">
+              <span class="text-muted">خدمت رزرو شده:</span>
+              <strong class="ms-1 text-success">{{ appointment.professionTitle }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-bold text-muted">یادداشت بیمار در زمان رزرو:</label>
+          <div class="p-2 border rounded-3 bg-white text-secondary small" style="min-height: 60px;">
+            {{ appointment.patientNote || 'توضیحی توسط بیمار ثبت نشده است.' }}
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer border-0 px-4 pb-4">
+        <button type="button" class="btn btn-secondary px-4 py-2" data-bs-dismiss="modal">بستن</button>
+      </div>
+    </div>
+  </div>
+</div>

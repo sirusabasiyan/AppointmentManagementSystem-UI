@@ -1,0 +1,196 @@
+<!-- باز کردن مودال بعد از آماده شدن فرم، با همان Bootstrap پروژه -->
+<button
+  #openModalButton
+  type="button"
+  hidden
+  data-bs-toggle="modal"
+  [attr.data-bs-target]="'#' + modalId"
+></button>
+
+<div
+  class="modal fade"
+  [id]="modalId"
+  tabindex="-1"
+  [attr.aria-labelledby]="modalId + '_label'"
+  aria-hidden="true"
+  dir="rtl"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+>
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow rounded-4">
+      <div class="modal-header border-0 pb-0 pt-4 px-3 px-sm-4 d-flex align-items-start justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+          <div
+            class="modal-heading-icon p-2 rounded-3 d-flex align-items-center justify-content-center"
+            [ngClass]="isEditMode ? 'bg-success-subtle text-success' : 'bg-primary-subtle text-primary'"
+            aria-hidden="true"
+          >
+            @if (isEditMode) {
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z" />
+                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z" />
+              </svg>
+            } @else {
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3z" />
+              </svg>
+            }
+          </div>
+
+          <div>
+            <h5 class="modal-title fw-bold mb-0" [id]="modalId + '_label'">
+              {{ isEditMode ? 'ویرایش خدمت' : 'ثبت خدمت جدید' }}
+            </h5>
+            <small class="text-muted">عنوان، مدت زمان و تعرفه خدمت را وارد کنید.</small>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close m-0"
+          data-bs-dismiss="modal"
+          aria-label="بستن"
+          [disabled]="isSubmitting"
+        ></button>
+      </div>
+
+      <form
+        #professionForm="ngForm"
+        class="d-flex flex-column overflow-hidden"
+        (ngSubmit)="submit(professionForm)"
+        novalidate
+      >
+        <div class="modal-body px-3 px-sm-4 py-3">
+          <fieldset [disabled]="isSubmitting">
+            <div class="row g-3">
+              <!-- عنوان خدمت -->
+              <div class="col-12">
+                <label class="form-label fw-semibold text-secondary small" [attr.for]="modalId + '_title'">
+                  عنوان خدمت <span class="text-danger">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control py-2"
+                  [id]="modalId + '_title'"
+                  name="title"
+                  [(ngModel)]="model.title"
+                  #titleCtrl="ngModel"
+                  required
+                  maxlength="200"
+                  [class.is-invalid]="titleCtrl.invalid && (titleCtrl.touched || professionForm.submitted)"
+                  placeholder="مثلاً مشاوره"
+                />
+
+                @if (titleCtrl.invalid && (titleCtrl.touched || professionForm.submitted)) {
+                  <div class="invalid-feedback">
+                    @if (titleCtrl.errors?.['required']) {
+                      عنوان خدمت الزامی است.
+                    } @else {
+                      عنوان خدمت حداکثر ۲۰۰ کاراکتر است.
+                    }
+                  </div>
+                }
+              </div>
+
+              <!-- مدت زمان (فقط عدد) -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-secondary small" [attr.for]="modalId + '_duration'">
+                  مدت زمان (دقیقه) <span class="text-danger">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control py-2 text-start"
+                  [id]="modalId + '_duration'"
+                  name="durationMinutes"
+                  [(ngModel)]="displayDuration"
+                  #durationCtrl="ngModel"
+                  required
+                  maxlength="4"
+                  inputmode="numeric"
+                  (keypress)="onlyNumbers($event)"
+                  (input)="onDurationInput($event)"
+                  [class.is-invalid]="durationCtrl.invalid && (durationCtrl.touched || professionForm.submitted)"
+                  placeholder="مثلاً ۴۵"
+                />
+
+                @if (durationCtrl.invalid && (durationCtrl.touched || professionForm.submitted)) {
+                  <div class="invalid-feedback">مدت زمان باید بین ۱ تا ۱۴۴۰ دقیقه باشد.</div>
+                }
+              </div>
+
+              <!-- تعرفه (سه رقم سه رقم + تومان در placeholder) -->
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-secondary small" [attr.for]="modalId + '_price'">
+                  تعرفه <span class="text-danger">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control py-2 text-start"
+                  [id]="modalId + '_price'"
+                  name="priceDisplay"
+                  [(ngModel)]="displayPrice"
+                  #priceCtrl="ngModel"
+                  required
+                  inputmode="numeric"
+                  (keypress)="onlyNumbers($event)"
+                  (input)="onPriceInput($event)"
+                  [class.is-invalid]="priceCtrl.invalid && (priceCtrl.touched || professionForm.submitted)"
+                  placeholder="مبلغ به تومان"
+                />
+
+                @if (priceCtrl.invalid && (priceCtrl.touched || professionForm.submitted)) {
+                  <div class="invalid-feedback">تعرفه خدمت الزامی است.</div>
+                }
+              </div>
+
+              <!-- سوئیچ فعال/غیرفعال -->
+              <div class="col-12">
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    [id]="modalId + '_active'"
+                    name="isActive"
+                    [(ngModel)]="model.isActive"
+                  />
+                  <label class="form-check-label" [attr.for]="modalId + '_active'">
+                    خدمت فعال باشد
+                  </label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="modal-footer border-0 px-3 px-sm-4 pb-4 pt-2">
+          <button
+            type="button"
+            class="btn btn-light px-4 py-2 text-secondary"
+            data-bs-dismiss="modal"
+            [disabled]="isSubmitting"
+          >
+            انصراف
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-success px-4 py-2 fw-semibold shadow-sm text-white"
+            [disabled]="isSubmitting"
+          >
+            @if (isSubmitting) {
+              <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            }
+            {{ isEditMode ? 'ذخیره تغییرات' : 'ثبت خدمت' }}
+          </button>
+        </div>
+      </form>
+
+      <button #closeModalButton type="button" hidden data-bs-dismiss="modal"></button>
+    </div>
+  </div>
+</div>

@@ -17,6 +17,9 @@ import { ArticleComponent } from './pages/Article/article.component';
 import { GalleryComponent } from './pages/gallery/gallery.component';
 import { GalleryCategoryComponent } from './pages/GalleryCategory/gallery-category.component';
 import { CommentComponent } from './pages/Comment/comment.component';
+import { ProfessionComponent } from './pages/Profession/profession.component';
+import { AppointmentSlotComponent } from './pages/AppointmentSlot/appointment-slot.component';
+import { AppointmentComponent } from './pages/Appointment/appointment.component';
 
 const routes: Routes = [
   // صفحه لاگین (بدون گارد برای مهمان)
@@ -93,6 +96,28 @@ const routes: Routes = [
         canActivate: [permissionGuard],
         data: { permission: AppPermissions.Comments.View }
       },
+
+      {
+        path: 'Profession',
+        component: ProfessionComponent,
+        canActivate: [permissionGuard],
+        data: { permission: AppPermissions.Professions.View }
+      },
+
+      {
+        path: 'AppointmentSlot',
+        component: AppointmentSlotComponent,
+        canActivate: [permissionGuard],
+        data: { permission: AppPermissions.AppointmentSlots.View }
+      },
+
+      {
+        path: 'Appointment',
+        component: AppointmentComponent,
+        canActivate: [permissionGuard],
+        data: { permission: AppPermissions.Appointments.View }
+      },
+
 
 
       // اگر کاربر آدرس /admin را به تنهایی در مرورگر زد:

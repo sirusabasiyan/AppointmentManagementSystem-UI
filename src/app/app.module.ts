@@ -53,6 +53,12 @@ import { GalleryCategoryComponent } from './pages/GalleryCategory/gallery-catego
 import { GalleryCategoryFormComponent } from './pages/GalleryCategory/GalleryCategoryForm/gallery-category-form.component';
 import { CommentComponent } from './pages/Comment/comment.component';
 import { CommentFormComponent } from './pages/Comment/CommentForm/comment-form.component';
+import { ProfessionComponent } from './pages/Profession/profession.component';
+import { ProfessionFormComponent } from './pages/Profession/ProfessionForm/profession-form.component';
+import { AppointmentSlotComponent } from './pages/AppointmentSlot/appointment-slot.component';
+import { AppointmentSlotFormComponent } from './pages/AppointmentSlot/AppointmentSlotForm/appointment-slot-form.component';
+import { AppointmentComponent } from './pages/Appointment/appointment.component';
+import { AppointmentDetailModalComponent } from './pages/Appointment/AppointmentDetailModal/appointment-detail-modal.component';
 
 @NgModule({
   declarations: [
@@ -78,7 +84,13 @@ import { CommentFormComponent } from './pages/Comment/CommentForm/comment-form.c
     GalleryCategoryComponent,
     GalleryCategoryFormComponent,
     CommentComponent,
-    CommentFormComponent
+    CommentFormComponent,
+    ProfessionComponent,
+    ProfessionFormComponent,
+    AppointmentSlotComponent,
+    AppointmentSlotFormComponent,
+    AppointmentComponent,
+    AppointmentDetailModalComponent
   ],
   imports: [
     BrowserModule,

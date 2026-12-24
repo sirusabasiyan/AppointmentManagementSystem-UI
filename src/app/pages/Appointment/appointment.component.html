@@ -1,0 +1,178 @@
+<div class="container-fluid py-4" dir="rtl">
+  <div class="row">
+    <div class="col-12">
+
+      <app-generic-table
+        [title]="'میز کار مدیریت نوبت‌های رزرو شده'"
+        [subtitle]="'پایش نوبت‌های بیماران، تغییر وضعیت، تایید و تکمیل مراجعات'"
+        [columns]="columns"
+        [items]="appointments"
+        [pageSize]="15"
+        [emptyText]="'هیچ نوبتی برای تاریخ یا وضعیت انتخابی یافت نشد.'"
+        [emptyHint]="'می‌توانید فیلترها را ریست کنید یا منتظر رزرو نوبت جدید از سوی بیماران باشید.'"
+      >
+        <!-- فیلترهای بالای جدول -->
+        <ng-template #headerActions>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+
+            <!-- فیلتر تاریخ شمسی -->
+            <div class="d-flex align-items-center gap-1 bg-white border rounded-3 px-2 py-1 shadow-sm" style="min-width: 210px;">
+              <small class="text-muted fw-semibold">تاریخ:</small>
+              <app-persian-date-picker
+                [(ngModel)]="filterDate"
+                (ngModelChange)="onFilterChange()"
+                placeholder="همه روزها"
+              ></app-persian-date-picker>
+              @if (filterDate) {
+                <button
+                  type="button"
+                  class="btn btn-sm btn-link text-danger p-0 text-decoration-none"
+                  (click)="clearDateFilter()"
+                  title="پاک کردن تاریخ"
+                >✕</button>
+              }
+            </div>
+
+            <!-- فیلتر وضعیت -->
+            <div class="d-flex align-items-center bg-white border rounded-3 px-2 py-1 shadow-sm">
+              <select
+                class="form-select form-select-sm border-0 shadow-none"
+                [(ngModel)]="filterStatus"
+                (change)="onFilterChange()"
+                style="min-width: 140px;"
+              >
+                @for (opt of statusOptions; track opt.value) {
+                  <option [ngValue]="opt.value">{{ opt.label }}</option>
+                }
+              </select>
+            </div>
+
+          </div>
+        </ng-template>
+
+        <!-- سطرهای جدول -->
+        <ng-template #rowTemplate let-item>
+
+          <!-- کد رهگیری با امکان کلیک برای مشاهده جزئیات -->
+          <td class="align-middle py-2 px-2">
+            <button
+              type="button"
+              class="btn btn-sm btn-light border font-monospace text-primary fw-bold"
+              data-bs-toggle="modal"
+              data-bs-target="#appointmentDetailModal"
+              (click)="viewDetails(item)"
+              title="مشاهده جزئیات کامل نوبت"
+            >
+              {{ item.trackingCode }}
+            </button>
+          </td>
+
+          <!-- مشخصات بیمار -->
+          <td class="align-middle py-2 px-2">
+            <div class="d-flex flex-column">
+              <span class="fw-semibold text-dark">{{ item.patientName || 'کاربر سیستم' }}</span>
+              <small class="text-muted font-monospace">{{ item.patientMobile }}</small>
+            </div>
+          </td>
+
+          <!-- تاریخ و زمان نوبت -->
+          <td class="align-middle py-2 px-2">
+            <div class="d-flex flex-column gap-1">
+              <span class="badge bg-light text-dark border font-monospace">{{ toJalali(item.appointmentDate) }}</span>
+              <span class="badge bg-secondary-subtle text-secondary font-monospace">{{ item.startTime?.substring(0, 5) }} تا {{ item.endTime?.substring(0, 5) }}</span>
+            </div>
+          </td>
+
+          <!-- نوع خدمت و تعرفه -->
+          <td class="align-middle py-2 px-2">
+            <div>
+              <span class="fw-semibold text-secondary d-block">{{ item.professionTitle }}</span>
+              <small class="text-success fw-bold font-monospace">{{ item.fee | number }} تومان</small>
+            </div>
+          </td>
+
+          <!-- وضعیت فعلی (Badge رنگی) -->
+          <td class="align-middle py-2 px-2">
+            @switch (item.statusGKey) {
+              @case (StatusEnum.Pending) {
+                <span class="badge bg-warning text-dark border">⏳ در انتظار تایید</span>
+              }
+              @case (StatusEnum.Confirmed) {
+                <span class="badge bg-success-subtle text-success border border-success-subtle">✔️ تایید شده</span>
+              }
+              @case (StatusEnum.Completed) {
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle">✨ انجام شد</span>
+              }
+              @case (StatusEnum.NoShow) {
+                <span class="badge bg-secondary-subtle text-secondary border">🚫 عدم مراجعه</span>
+              }
+              @default {
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle">❌ {{ item.statusTitle }}</span>
+              }
+            }
+          </td>
+
+          <!-- دکمه‌های عملیات سریع تغییر وضعیت -->
+          <td class="align-middle text-center py-2 px-1">
+            <div class="d-inline-flex align-items-center gap-1">
+
+              <!-- تایید نوبت -->
+              @if (item.statusGKey === StatusEnum.Pending) {
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-success p-1 rounded-2"
+                  title="تایید نوبت"
+                  (click)="changeStatus(item, StatusEnum.Confirmed, 'آیا از تایید این نوبت اطمینان دارید؟')"
+                >
+                  ✓
+                </button>
+              }
+
+              <!-- ثبت ویزیت انجام شد -->
+              @if (item.statusGKey === StatusEnum.Confirmed) {
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-primary p-1 rounded-2"
+                  title="ثبت ویزیت انجام شد"
+                  (click)="changeStatus(item, StatusEnum.Completed, 'ویزیت این بیمار ثبت نهایی شود؟')"
+                >
+                  پایان ویزیت
+                </button>
+              }
+
+              <!-- ثبت عدم مراجعه -->
+              @if (item.statusGKey === StatusEnum.Confirmed) {
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-secondary p-1 rounded-2"
+                  title="ثبت عدم مراجعه بیمار"
+                  (click)="changeStatus(item, StatusEnum.NoShow, 'ثبت عدم مراجعه برای این بیمار؟')"
+                >
+                  عدم مراجعه
+                </button>
+              }
+
+              <!-- دکمه لغو نوبت توسط پزشک / منشی -->
+              @if (item.statusGKey === StatusEnum.Pending || item.statusGKey === StatusEnum.Confirmed) {
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger p-1 rounded-2"
+                  title="لغو نوبت (اسلات مجدداً آزاد می‌شود)"
+                  (click)="changeStatus(item, StatusEnum.CanceledByAdmin, 'آیا از لغو این نوبت اطمینان دارید؟ اسلات این زمان مجدداً برای رزرو آزاد خواهد شد.')"
+                >
+                  ✕
+                </button>
+              }
+
+            </div>
+          </td>
+
+        </ng-template>
+      </app-generic-table>
+
+    </div>
+  </div>
+</div>
+
+<!-- مودال مشاهده جزئیات نوبت -->
+<app-appointment-detail-modal></app-appointment-detail-modal>
