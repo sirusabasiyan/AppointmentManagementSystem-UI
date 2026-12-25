@@ -8,6 +8,7 @@ import {
   GalleryListItemDto,
   GalleryPagedResponse,
   GalleryUploadResponse,
+  PublicGalleryDto,
   SaveGalleryDto
 } from '../../models/gallery.model';
 
@@ -50,18 +51,36 @@ export class GalleryService {
     return this.http.get<GalleryDetailDto>(`${this.apiUrl}/${id}`);
   }
 
-  getPublicList(categoryGuid?: string): Observable<GalleryListItemDto[]> {
-    let params = new HttpParams();
+  // getPublicList(categoryGuid?: string): Observable<GalleryListItemDto[]> {
+  //   let params = new HttpParams();
+
+  //   if (categoryGuid) {
+  //     params = params.set('categoryGuid', categoryGuid);
+  //   }
+
+  //   return this.http.get<GalleryListItemDto[]>(
+  //     `${this.apiUrl}/public`,
+  //     { params }
+  //   );
+  // }
+
+  getPublicList(
+    take: number = 3,
+    categoryGuid?: string
+  ): Observable<PublicGalleryDto[]> {
+    let params = new HttpParams()
+      .set('take', take.toString());
 
     if (categoryGuid) {
       params = params.set('categoryGuid', categoryGuid);
     }
 
-    return this.http.get<GalleryListItemDto[]>(
+    return this.http.get<PublicGalleryDto[]>(
       `${this.apiUrl}/public`,
       { params }
     );
   }
+
 
   create(
     dto: SaveGalleryDto

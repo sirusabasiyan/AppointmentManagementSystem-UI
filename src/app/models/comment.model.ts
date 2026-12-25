@@ -24,3 +24,16 @@ export interface CreateCommentDto {
 export interface UpdateCommentStatusDto {
   statusGKey: number;
 }
+
+export interface PublicCommentDto {
+  guid: string;
+  text: string;
+  rating: number;
+  userFullName?: string;
+  doctorTitle?: string;
+  created: string;
+  doctorReplyText?: string;
+  doctorReplyCreated?: string;
+}
+
+

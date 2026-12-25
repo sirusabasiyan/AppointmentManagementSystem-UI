@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { ArticleDetailDto, ArticleListItemDto, SaveArticleDto } from '../../models/article.model';
+import { ArticleDetailDto, ArticleListItemDto, PublicArticleDto, SaveArticleDto } from '../../models/article.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,6 +10,15 @@ export class ArticleService {
   private apiUrl = 'http://localhost:5045/api/Article';
 
   constructor(private http: HttpClient) {}
+
+  getPublicArticles(take: number = 3): Observable<PublicArticleDto[]> {
+    const params = new HttpParams().set('take', take);
+
+    return this.http.get<PublicArticleDto[]>(
+      `${this.apiUrl}/public`,
+      { params }
+    );
+  }
 
   getAll(profileGuid: string, publishedOnly: boolean = false, page: number = 1, pageSize: number = 20): Observable<ArticleListItemDto[]> {
     const params = new HttpParams()

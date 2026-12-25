@@ -19,4 +19,5 @@ export interface UpsertProfileDto {
 
 export interface ProfileDto extends UpsertProfileDto {
   userGuid: string;
+  guid: string;
 }

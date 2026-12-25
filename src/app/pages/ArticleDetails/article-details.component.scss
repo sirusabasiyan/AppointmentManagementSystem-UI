@@ -1,0 +1,453 @@
+/* ================= صفحه مقاله ================= */
+.article-details-page {
+  direction: rtl;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Vazirmatn, Vazir, sans-serif;
+}
+
+.article-details-main {
+  padding: 48px 0 80px;
+}
+
+/* ================= حالتها ================= */
+.detail-state {
+  text-align: center;
+  padding: 90px 16px;
+}
+
+.detail-state h1 {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+.detail-state p {
+  color: var(--ink-soft, var(--muted, #6b7280));
+  margin-bottom: 24px;
+}
+
+/* ================= کارت مقاله ================= */
+.article-detail {
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: clamp(18px, 3vw, 36px);
+  box-shadow: 0 18px 50px rgba(8, 116, 84, .08);
+}
+
+/* ================= کاور ================= */
+.detail-cover {
+  position: relative;
+  width: 100%;
+  height: clamp(210px, 32vw, 400px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--wash, rgba(0, 0, 0, .06));
+}
+
+.detail-cover img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 22px;
+}
+
+.detail-category {
+  position: absolute;
+  inset-inline-start: 16px;
+  inset-block-start: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+/* ================= هدر متن ================= */
+.detail-header {
+  padding: 26px 4px 8px;
+}
+
+.detail-header h1 {
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.7;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.detail-meta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: var(--ink-soft, var(--muted, #6b7280));
+  font-size: .88rem;
+  margin-bottom: 14px;
+}
+
+.detail-summary {
+  font-size: 1rem;
+  line-height: 2;
+  color: var(--ink-soft, var(--muted, #6b7280));
+  background: var(--wash, rgba(8, 116, 84, .06));
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 0;
+}
+
+/* ================= متن اصلی ================= */
+.detail-content {
+  padding: 26px 4px 8px;
+  font-size: 1rem;
+  line-height: 2.1;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.detail-content ::ng-deep h2,
+.detail-content h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 28px 0 12px;
+}
+
+.detail-content ::ng-deep h3,
+.detail-content h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 22px 0 10px;
+}
+
+.detail-content ::ng-deep p,
+.detail-content p {
+  margin: 0 0 16px;
+}
+
+.detail-content ::ng-deep img,
+.detail-content img {
+  display: block !important;
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 16px;
+  margin: 20px auto;
+}
+
+.detail-content ::ng-deep ul,
+.detail-content ::ng-deep ol,
+.detail-content ul,
+.detail-content ol {
+  padding-inline-start: 22px;
+  margin: 0 0 16px;
+}
+
+.detail-content ::ng-deep li,
+.detail-content li {
+  margin-bottom: 8px;
+}
+
+.detail-content ::ng-deep a,
+.detail-content a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.detail-content ::ng-deep blockquote,
+.detail-content blockquote {
+  border-inline-start: 3px solid var(--accent);
+  padding: 8px 16px;
+  margin: 18px 0;
+  color: var(--ink-soft, var(--muted, #6b7280));
+}
+
+/* ================= فوتر صفحه ================= */
+.detail-footer {
+  max-width: 880px;
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: .92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.detail-back:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ================= موبایل ================= */
+@media (max-width: 576px) {
+  .article-details-main {
+    padding: 24px 0 56px;
+  }
+
+  .article-detail {
+    border-radius: 20px;
+    padding: 14px;
+  }
+
+  .detail-cover {
+    height: 190px;
+    border-radius: 16px;
+  }
+
+  .detail-cover img {
+    border-radius: 16px;
+  }
+
+  .detail-header {
+    padding: 18px 2px 6px;
+  }
+
+  .detail-header h1 {
+    font-size: 1.25rem;
+    line-height: 1.8;
+  }
+
+  .detail-summary {
+    font-size: .92rem;
+    padding: 12px 14px;
+  }
+
+  .detail-content {
+    padding: 18px 2px 6px;
+    font-size: .95rem;
+    line-height: 2;
+  }
+}
+
+/* ================= هدر و فوتر مشترک (نسخهٔ پشتیبان) ================= */
+.article-details-page .medic-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.article-details-page .medic-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.article-details-page .medic-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.article-details-page .brand-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.article-details-page .medic-menu {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.article-details-page .medic-menu a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .95rem;
+  font-weight: 500;
+  transition: color .2s;
+}
+
+.article-details-page .medic-menu a:hover {
+  color: var(--accent);
+}
+
+.article-details-page .medic-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.article-details-page .icon-action-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+
+.article-details-page .icon-action-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.article-details-page .medic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: .92rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter .2s;
+}
+
+.article-details-page .medic-btn:hover {
+  filter: brightness(1.08);
+}
+
+.article-details-page .medic-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: 20px;
+  box-sizing: border-box;
+}
+
+.article-details-page .medic-footer {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  padding: 26px 0;
+  font-size: .9rem;
+}
+
+.article-details-page .footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  color: var(--ink-soft, var(--muted, #6b7280));
+}
+
+.article-details-page .footer-content strong {
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.article-details-page .footer-content a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .article-details-page .medic-menu {
+    display: none;
+  }
+
+  .article-details-page .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+}
+/* ============ دارکمود مستقل از index.css ============ */
+.medic-page.article-details-page {
+  --bg: #f4f7f9;
+  --panel: #ffffff;
+  --line: rgba(15, 23, 42, .10);
+  --ink: #0f1b2d;
+  --ink-soft: #5b6b80;
+  --muted: #5b6b80;
+  --wash: rgba(8, 116, 84, .06);
+  --accent: #087454;
+
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+
+.medic-page.article-details-page.dark-mode {
+  --bg: #0a1120 !important;
+  --panel: #121b2e !important;
+  --line: rgba(255, 255, 255, .10) !important;
+  --ink: #e9f0ff !important;
+  --ink-soft: #9aa9c2 !important;
+  --muted: #9aa9c2 !important;
+  --wash: rgba(255, 255, 255, .05) !important;
+  --accent: #22c08a !important;
+
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+
+/* اجزای داخلی که ممکن است از index.css رنگ گرفته باشند */
+.medic-page.article-details-page.dark-mode .medic-header,
+.medic-page.article-details-page.dark-mode .medic-footer {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+}
+
+.medic-page.article-details-page.dark-mode .medic-menu a,
+.medic-page.article-details-page.dark-mode .medic-brand,
+.medic-page.article-details-page.dark-mode .icon-action-btn {
+  color: var(--ink) !important;
+}
+
+.medic-page.article-details-page.dark-mode .footer-content {
+  color: var(--ink-soft) !important;
+}
+
+/* تیتر سفید روی سفید */
+.medic-page.article-details-page .detail-header h1 {
+  color: var(--ink) !important;
+}
+
+.medic-page.article-details-page .detail-content {
+  color: var(--ink) !important;
+}
+
+.medic-page.article-details-page .detail-summary {
+  color: var(--ink-soft) !important;
+  background: var(--wash) !important;
+}
+
+.medic-page.article-details-page .article-detail {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+}

@@ -6,6 +6,7 @@ import {
   AppointmentListItemDto,
   ChangeAppointmentStatusDto
 } from '../../models/appointment.model';
+import { BookAppointmentDto, BookAppointmentResult } from 'src/app/models/appointment-slot.model';
 
 @Injectable({
   providedIn: 'root'
@@ -44,6 +45,12 @@ export class AppointmentService {
 
   // تغییر وضعیت نوبت (تایید، لغو، تکمیل و...)
   changeStatus(id: string, dto: ChangeAppointmentStatusDto): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}/status`, dto);
+    return this.http.put(`${this.apiUrl}/${id}/change-status`, dto);
   }
+
+
+book(dto: BookAppointmentDto): Observable<BookAppointmentResult> {
+  return this.http.post<BookAppointmentResult>(`${this.apiUrl}/book`, dto);
+}
+
 }

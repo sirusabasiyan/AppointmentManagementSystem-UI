@@ -1,0 +1,80 @@
+<section class="medic-container medic-split booking-section" id="booking">
+
+  <div class="section-content">
+    <span class="section-tag">نوبتدهی</span>
+    <h2>برای ویزیت درخواست بدهید</h2>
+    <p>پزشک و تاریخ موردنظر خود را انتخاب کنید و یکی از نوبتهای آزاد را رزرو کنید.</p>
+
+    @if (!isAuthenticated) {
+      <p class="booking-notice">
+        برای ثبت نوبت ابتدا وارد حساب خود شوید.
+        <a routerLink="/login">ورود به حساب</a>
+      </p>
+    }
+  </div>
+
+  <form class="booking-form" [formGroup]="form" (ngSubmit)="submit()">
+
+    <label class="form-wide">
+      پزشک موردنظر
+      <select formControlName="doctorGuid" required>
+        <option value="">انتخاب پزشک...</option>
+        @for (doctor of doctors; track doctor.guid) {
+          <option [value]="doctor.guid">
+            {{ doctor.title || doctor.jobTitle || 'پزشک' }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <label class="form-wide">
+      تاریخ موردنظر
+      <app-persian-date-picker formControlName="date"></app-persian-date-picker>
+    </label>
+
+    <div class="form-wide slot-area">
+      @if (slotsLoading) {
+        <p class="slot-empty">در حال دریافت نوبتها...</p>
+      } @else if (slots.length === 0) {
+        <p class="slot-empty">برای این روز نوبتی ثبت نشده است.</p>
+      } @else {
+        <div class="slot-grid">
+          @for (slot of slots; track slot.guid) {
+<button type="button"
+        class="slot-card"
+        [class.is-reserved]="slot.isReserved && slot.statusGKey !== 102"
+        [class.is-confirmed]="slot.statusGKey === 102"
+        [class.is-pending]="slot.statusGKey === 101 || (slot.isReserved && !slot.statusGKey)"
+        [class.is-selected]="selectedSlot?.guid === slot.guid"
+        [disabled]="slot.isReserved || slot.statusGKey === 102"
+        (click)="selectSlot(slot)">
+
+  <span class="slot-time">{{ formatTime(slot.startTime) }} - {{ formatTime(slot.endTime) }}</span>
+  <span class="slot-profession">{{ slot.professionTitle }}</span>
+  <span class="slot-status">
+    @if (!slot.isReserved) {
+      آزاد
+    } @else {
+      {{ slot.statusTitle || 'در انتظار تایید' }}
+    }
+  </span>
+</button>
+
+
+          }
+        </div>
+      }
+    </div>
+
+    <label class="form-wide">
+      توضیحات (اختیاری)
+      <textarea formControlName="patientNote" rows="3" maxlength="1000"></textarea>
+    </label>
+
+    <button type="submit" class="medic-btn form-wide" [disabled]="submitting">
+      {{ submitting ? 'در حال ثبت...' : 'ثبت نوبت' }}
+    </button>
+
+  </form>
+
+</section>

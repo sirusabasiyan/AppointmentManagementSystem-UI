@@ -1,0 +1,112 @@
+<div class="medic-page article-details-page" [class.dark-mode]="themeService.isDark">
+
+  <!-- ================= HEADER (همان هدر ایندکس) ================= -->
+  <header class="medic-header">
+    <nav class="medic-nav">
+
+      <a class="medic-brand" routerLink="/index">
+        <span class="brand-icon">✚</span>
+        <span>Medic Care</span>
+      </a>
+
+      <div class="medic-menu">
+        <a routerLink="/index" fragment="services">خدمات</a>
+        <a routerLink="/index" fragment="about">پزشکان</a>
+        <a routerLink="/index" fragment="articles">مقالات</a>
+        <a routerLink="/index" fragment="portfolio">نمونه کارها</a>
+        <a routerLink="/index" fragment="doctor-reviews">نظرات</a>
+      </div>
+
+      <div class="medic-user-actions">
+
+        <button type="button"
+                class="icon-action-btn theme-toggle"
+                (click)="themeService.toggleTheme()"
+                [title]="themeService.isDark ? 'حالت روشن' : 'حالت تاریک'">
+          @if (themeService.isDark) {
+            <span>☀</span>
+          } @else {
+            <span>☾</span>
+          }
+        </button>
+
+        <a routerLink="/index" fragment="booking" class="medic-btn header-booking">
+          رزرو نوبت
+        </a>
+
+      </div>
+    </nav>
+  </header>
+
+
+  <main class="article-details-main">
+    <div class="medic-container">
+
+      @if (loading) {
+        <div class="detail-state">
+          <p>در حال دریافت مقاله...</p>
+        </div>
+      } @else if (notFound || !article) {
+        <div class="detail-state">
+          <h1>مقاله پیدا نشد</h1>
+          <p>این مقاله حذف شده یا آدرس آن اشتباه است.</p>
+          <a routerLink="/index" fragment="articles" class="detail-back">→ بازگشت به مقالات</a>
+        </div>
+      } @else {
+
+        <article class="article-detail">
+
+          <div class="detail-cover">
+            <img [src]="getArticleCoverUrl(article.coverImageUrl)"
+                 [alt]="article.coverImageAlt || article.title" />
+
+            @if (article.categoryTitle) {
+              <span class="detail-category">{{ article.categoryTitle }}</span>
+            }
+          </div>
+
+          <header class="detail-header">
+            <h1>{{ article.title }}</h1>
+
+            @if (article.publishedAt) {
+              <div class="detail-meta">
+                <time [attr.datetime]="article.publishedAt">
+                  {{ formatArticleDate(article.publishedAt) }}
+                </time>
+              </div>
+            }
+
+            @if (article.summary) {
+              <p class="detail-summary">{{ article.summary }}</p>
+            }
+          </header>
+
+          <div class="detail-content" [innerHTML]="getArticleContent(article)"></div>
+
+        </article>
+
+        <div class="detail-footer">
+          <a routerLink="/index" fragment="articles" class="detail-back">
+            → بازگشت به مقالات
+          </a>
+        </div>
+      }
+
+    </div>
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="medic-footer">
+    <div class="medic-container footer-content">
+      <strong dir="ltr">✚ Medic Care</strong>
+      <div>
+        شنبه: ۱۰:۳۰ تا ۱۷:۳۰ · یکشنبه: تعطیل
+        <br>
+        دوشنبه تا جمعه: ۸ تا ۱۵:۳۰
+      </div>
+      <a href="mailto:hello@medic.co">hello@medic.co</a>
+    </div>
+  </footer>
+
+</div>

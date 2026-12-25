@@ -1,4 +1,3 @@
-
 <div class="medic-page" [class.dark-mode]="themeService.isDark">
 
   <!-- ================= HEADER ================= -->
@@ -11,12 +10,13 @@
       </a>
 
       <div class="medic-menu">
-        <a href="#about">پزشکان</a>
-        <a href="#services">خدمات</a>
-        <a href="#articles">مقالات</a>
-        <a href="#portfolio">نمونه‌کارها</a>
-        <a href="#doctor-reviews">نظرات</a>
+        <a href="#services" (click)="scrollToSection('services', $event)">خدمات</a>
+        <a href="#about" (click)="scrollToSection('about', $event)">پزشکان</a>
+        <a href="#articles" (click)="scrollToSection('articles', $event)">مقالات</a>
+        <a href="#portfolio" (click)="scrollToSection('portfolio', $event)">نمونه کارها</a>
+        <a href="#doctor-reviews" (click)="scrollToSection('doctor-reviews', $event)">نظرات</a>
       </div>
+
 
       <div class="medic-user-actions">
 
@@ -54,9 +54,10 @@
           </button>
         }
 
-        <a href="#booking" class="medic-btn header-booking">
+        <a href="#booking" class="medic-btn header-booking" (click)="scrollToSection('booking', $event)">
           رزرو نوبت
         </a>
+
 
       </div>
     </nav>
@@ -74,673 +75,1048 @@
 
   <main>
 
-    <!-- ================= HERO ================= -->
-    <section class="medic-hero" id="home">
+<!-- ================= HERO ================= -->
+<section class="medic-hero" id="home">
 
-      <div class="medic-container hero-grid">
+  <div class="medic-container hero-grid">
 
-        <div class="hero-content">
+    <div class="hero-content">
 
-          <span class="section-tag">کلینیک مدیک‌کر</span>
+      <span class="section-tag">کلینیک مدیککر</span>
 
-          <h1>
-            مراقبت از سلامت شما،
-            <br>
-            <em>از همین‌جا شروع می‌شود.</em>
-          </h1>
+      <h1>
+        مراقبت از سلامت شما،
+        <br>
+        <em>از همینجا شروع میشود.</em>
+      </h1>
 
-          <p>
-            با پزشکان کلینیک آشنا شوید، مقالات پزشکی را مطالعه کنید،
-            نمونه‌کارها را ببینید و برای روزی که مناسب شماست
-            درخواست نوبت بدهید.
-          </p>
+      <p>
+        با پزشکان کلینیک آشنا شوید، مقالات پزشکی را مطالعه کنید،
+        نمونه کارها را ببینید و برای روزی که مناسب شماست
+        درخواست نوبت بدهید.
+      </p>
 
-          <div class="hero-actions">
+      <div class="hero-actions">
 
-            <a href="#booking" class="medic-btn">
-              درخواست نوبت
-              <span>←</span>
-            </a>
-
-            <a href="#about" class="medic-text-link">
-              انتخاب پزشک
-            </a>
-
-          </div>
-
-        </div>
-
-        <div class="hero-visual">
-
-          <img
-            src="assets/medic-care/images/slider/portrait-successful-mid-adult-doctor-with-crossed-arms.jpg"
-            alt="پزشک کلینیک">
-
-          <span class="hero-stamp" dir="ltr">
-            MEDIC CARE / CLINIC
-          </span>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- ================= SERVICES ================= -->
-    <section class="medic-band" id="services">
-
-      <div class="medic-container">
-
-        <span class="section-tag">خدمات کلینیک</span>
-
-        <h2>از مشاوره تا پیگیری درمان</h2>
-
-        <div class="medic-cards">
-
-          <article class="medic-card">
-            <small>۰۱ / مشاوره</small>
-            <h3>مشاوره تخصصی</h3>
-            <p>درباره علائم و دغدغه‌های خود با پزشک صحبت کنید.</p>
-          </article>
-
-          <article class="medic-card">
-            <small>۰۲ / بررسی</small>
-            <h3>ارزیابی و تشخیص</h3>
-            <p>پزشک با بررسی سوابق و نتایج آزمایش، مسیر بررسی را مشخص می‌کند.</p>
-          </article>
-
-          <article class="medic-card">
-            <small>۰۳ / درمان</small>
-            <h3>پیگیری درمان</h3>
-            <p>روند بهبود و پرسش‌های مربوط به درمان را در ویزیت بعدی پیگیری کنید.</p>
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- ================= DOCTORS ================= -->
-    <section class="medic-container medic-split" id="about">
-
-      <div class="section-content">
-
-        <span class="section-tag">تیم درمان</span>
-
-        <h2>پزشک موردنظرتان را انتخاب کنید</h2>
-
-        <p>
-          با پزشکان متخصص کلینیک آشنا شوید و با بررسی سوابق،
-          تخصص و تجربه آن‌ها پزشک موردنظر خود را انتخاب کنید.
-        </p>
-
-        <a href="#booking" class="medic-text-link">
-          مشاهده پزشکان و دریافت نوبت ←
-        </a>
-
-      </div>
-
-      <aside class="clinic-history">
-
-        <h3>تاریخچه کلینیک</h3>
-
-        <p><time>خرداد ۱۴۰۲</time> پیوستن تیم پرستاری</p>
-        <p><time>تیر ۱۴۰۲</time> آغاز مشاوره‌های تخصصی</p>
-        <p><time>مرداد ۱۴۰۲</time> آغاز برنامه واکسیناسیون</p>
-
-      </aside>
-
-    </section>
-
-
-    <!-- =================================================
-         NEW SECTION 1: ARTICLES
-    ================================================== -->
-    <section class="medic-band articles-section" id="articles">
-
-      <div class="medic-container">
-
-        <div class="section-heading-row">
-
-          <div>
-            <span class="section-tag">دانش و سلامت</span>
-            <h2>مجله پزشکی مدیک‌کر</h2>
-
-            <p class="section-description">
-              تازه‌ترین مقالات و مطالب آموزشی منتشرشده توسط پزشکان عضو کلینیک
-            </p>
-          </div>
-
-          <a href="#articles" class="outline-btn">
-            مشاهده همه مقالات
-            <span>←</span>
-          </a>
-
-        </div>
-
-
-        <div class="articles-grid">
-
-          <!-- Article 1 -->
-          <article class="article-card">
-
-            <div class="article-image article-image-one">
-              <span class="article-category">سلامت عمومی</span>
-            </div>
-
-            <div class="article-body">
-
-              <div class="article-meta">
-                <span>۱۴۰۵/۰۹/۰۵</span>
-                <span>۵ دقیقه مطالعه</span>
-              </div>
-
-              <h3>
-                اهمیت مراقبت روزانه از سلامت بدن
-              </h3>
-
-              <p>
-                چگونه با ایجاد عادت‌های سالم روزانه می‌توانیم
-                از سلامت جسم و روان خود مراقبت کنیم؟
-              </p>
-
-              <div class="article-author">
-
-                <div class="author-avatar">د</div>
-
-                <div>
-                  <strong>دکتر محمد رضایی</strong>
-                  <small>پزشک عمومی</small>
-                </div>
-
-                <a href="#articles" class="article-link">
-                  مطالعه ←
-                </a>
-
-              </div>
-
-            </div>
-
-          </article>
-
-
-          <!-- Article 2 -->
-          <article class="article-card">
-
-            <div class="article-image article-image-two">
-              <span class="article-category">تغذیه</span>
-            </div>
-
-            <div class="article-body">
-
-              <div class="article-meta">
-                <span>۱۴۰۵/۰۹/۰۲</span>
-                <span>۷ دقیقه مطالعه</span>
-              </div>
-
-              <h3>
-                نقش تغذیه مناسب در سلامت بدن
-              </h3>
-
-              <p>
-                آشنایی با اصول تغذیه سالم و تأثیر آن بر
-                پیشگیری از بیماری‌ها.
-              </p>
-
-              <div class="article-author">
-
-                <div class="author-avatar">س</div>
-
-                <div>
-                  <strong>دکتر سارا احمدی</strong>
-                  <small>متخصص تغذیه</small>
-                </div>
-
-                <a href="#articles" class="article-link">
-                  مطالعه ←
-                </a>
-
-              </div>
-
-            </div>
-
-          </article>
-
-
-          <!-- Article 3 -->
-          <article class="article-card">
-
-            <div class="article-image article-image-three">
-              <span class="article-category">پوست و زیبایی</span>
-            </div>
-
-            <div class="article-body">
-
-              <div class="article-meta">
-                <span>۱۴۰۵/۰۸/۲۸</span>
-                <span>۴ دقیقه مطالعه</span>
-              </div>
-
-              <h3>
-                روش‌های صحیح مراقبت از پوست
-              </h3>
-
-              <p>
-                نکاتی کاربردی برای داشتن پوستی سالم و
-                آشنایی با روتین مناسب مراقبت از پوست.
-              </p>
-
-              <div class="article-author">
-
-                <div class="author-avatar">م</div>
-
-                <div>
-                  <strong>دکتر مریم کریمی</strong>
-                  <small>متخصص پوست</small>
-                </div>
-
-                <a href="#articles" class="article-link">
-                  مطالعه ←
-                </a>
-
-              </div>
-
-            </div>
-
-          </article>
-
-        </div>
-
-
-        <div class="section-bottom-note">
-          <span class="note-icon">✎</span>
-
-          <p>
-            پزشکان عضو مدیک‌کر می‌توانند مقالات تخصصی و آموزشی
-            خود را از طریق پنل کاربری منتشر کنند.
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =================================================
-         NEW SECTION 2: DOCTOR PORTFOLIO
-    ================================================== -->
-    <section class="medic-container portfolio-section" id="portfolio">
-
-      <div class="section-heading-row">
-
-        <div>
-          <span class="section-tag">تجربه و تخصص</span>
-
-          <h2>نمونه‌کارهای پزشکان</h2>
-
-          <p class="section-description">
-            آشنایی با تجربه‌ها و فعالیت‌های تخصصی پزشکان مدیک‌کر
-          </p>
-        </div>
-
-        <a href="#portfolio" class="outline-btn">
-          مشاهده همه نمونه‌کارها
+        <a href="#booking" class="medic-btn" (click)="scrollToSection('booking', $event)">
+          درخواست نوبت
           <span>←</span>
         </a>
 
+        <a href="#about" class="medic-text-link" (click)="scrollToSection('about', $event)">
+          انتخاب پزشک
+        </a>
       </div>
 
 
-      <div class="portfolio-grid">
+    </div>
 
-        <!-- Portfolio 1 -->
-        <article class="portfolio-card">
+    <!-- اسلایدر پزشکان با زوم آرام -->
+    <div class="hero-visual"
+         (mouseenter)="pauseHeroSlider()"
+         (mouseleave)="resumeHeroSlider()">
 
-          <div class="portfolio-image portfolio-image-one">
+      @if (doctorsLoading) {
 
-            <span class="portfolio-label">
-              پوست و زیبایی
-            </span>
+        <div class="hero-slider-loader">
+          <span class="spinner-border spinner-border-sm text-light"></span>
 
-            <span class="portfolio-number">01</span>
+          <small>در حال بارگذاری پزشکان...</small>
+        </div>
 
+      } @else if (heroDoctors.length === 0) {
+
+        <img
+          src="assets/medic-care/images/slider/portrait-successful-mid-adult-doctor-with-crossed-arms.jpg"
+          alt="پزشک کلینیک"
+          class="hero-img-fallback">
+
+      } @else {
+
+<div class="hero-slider-track">
+
+  @for (doc of heroDoctors; track $index; let i = $index) {
+    <div class="hero-slide-item"
+         [class.is-active]="i === currentHeroIndex"
+         [style.display]="i === currentHeroIndex ? 'block' : 'none'"
+         [attr.aria-hidden]="i !== currentHeroIndex">
+
+      <img
+        [src]="getAvatar(doc.avatarUrl)"
+        [alt]="doc.title"
+        draggable="false">
+
+      <div class="hero-doctor-badge">
+        <span class="doc-name">{{ doc.title }}</span>
+        <span class="doc-spec">
+          {{ doc.specialization || doc.jobTitle || 'پزشک کلینیک' }}
+        </span>
+      </div>
+
+    </div>
+  }
+
+</div>
+
+
+
+        <!-- نقطههای تغییر اسلاید فقط در صورت وجود حداقل دو پزشک -->
+        @if (heroDoctors.length > 1) {
+          <div class="hero-slider-dots">
+            @for (doc of heroDoctors; track $index; let i = $index) {
+              <button type="button"
+                      class="hero-dot"
+                      [class.is-active]="i === currentHeroIndex"
+                      (click)="goToHeroSlide(i)"
+                      [attr.aria-label]="'نمایش پزشک ' + doc.title">
+              </button>
+            }
           </div>
+        }
 
-          <div class="portfolio-content">
+      }
 
-            <div>
-              <h3>مراقبت تخصصی پوست</h3>
+      <span class="hero-stamp" dir="ltr">
+        MEDIC CARE / CLINIC
+      </span>
 
-              <p>
-                معرفی خدمات و فعالیت‌های تخصصی در حوزه سلامت پوست
-              </p>
-            </div>
+    </div>
 
-            <div class="portfolio-footer">
+  </div>
 
-              <div class="portfolio-doctor">
-                <span class="author-avatar">م</span>
+</section>
 
-                <div>
-                  <strong>دکتر مریم کریمی</strong>
-                  <small>متخصص پوست</small>
-                </div>
-              </div>
 
-              <a href="#portfolio" aria-label="مشاهده نمونه‌کار">
-                ←
+
+<!-- ================= SERVICES ================= -->
+<section class="medic-band" id="services">
+
+  <div class="medic-container">
+
+    <span class="section-tag">خدمات کلینیک</span>
+
+    <h2>از مشاوره تا پیگیری درمان</h2>
+
+    @if (servicesLoading) {
+      <div class="text-center py-4">
+        <p class="text-muted mb-0">
+          در حال دریافت خدمات کلینیک...
+        </p>
+      </div>
+    } @else if (services.length === 0) {
+      <div class="text-center py-4">
+        <p class="text-muted mb-0">
+          در حال حاضر خدمتی برای نمایش ثبت نشده است.
+        </p>
+      </div>
+    } @else {
+      <div class="medic-cards">
+
+        @for (service of services; track service.guid; let index = $index) {
+          <article class="medic-card">
+
+            <small>
+              {{ (index + 1).toString().padStart(2, '0') }}
+              / خدمت کلینیک
+            </small>
+
+            <h3>{{ service.title }}</h3>
+
+            <p>
+              مدت زمان ارائه خدمت:
+              {{ formatDuration(service.durationMinutes) }}
+            </p>
+
+            <div class="service-card-footer">
+              <span class="service-price">
+                {{ formatPrice(service.price) }}
+              </span>
+
+              <a
+                href="#booking"
+                class="medic-text-link"
+                (click)="scrollToSection('booking', $event)"
+                [attr.aria-label]="'درخواست نوبت برای ' + service.title">
+                درخواست نوبت ←
               </a>
 
             </div>
 
-          </div>
-
-        </article>
-
-
-        <!-- Portfolio 2 -->
-        <article class="portfolio-card">
-
-          <div class="portfolio-image portfolio-image-two">
-
-            <span class="portfolio-label">
-              دندانپزشکی
-            </span>
-
-            <span class="portfolio-number">02</span>
-
-          </div>
-
-          <div class="portfolio-content">
-
-            <div>
-              <h3>خدمات تخصصی دندانپزشکی</h3>
-
-              <p>
-                معرفی نمونه فعالیت‌ها و خدمات دندانپزشکی
-              </p>
-            </div>
-
-            <div class="portfolio-footer">
-
-              <div class="portfolio-doctor">
-                <span class="author-avatar">ع</span>
-
-                <div>
-                  <strong>دکتر علی محمدی</strong>
-                  <small>متخصص دندانپزشکی</small>
-                </div>
-              </div>
-
-              <a href="#portfolio" aria-label="مشاهده نمونه‌کار">
-                ←
-              </a>
-
-            </div>
-
-          </div>
-
-        </article>
-
-
-        <!-- Portfolio 3 -->
-        <article class="portfolio-card">
-
-          <div class="portfolio-image portfolio-image-three">
-
-            <span class="portfolio-label">
-              تغذیه و سلامت
-            </span>
-
-            <span class="portfolio-number">03</span>
-
-          </div>
-
-          <div class="portfolio-content">
-
-            <div>
-              <h3>برنامه‌ریزی سلامت و تغذیه</h3>
-
-              <p>
-                فعالیت‌های تخصصی در زمینه تغذیه و بهبود سبک زندگی
-              </p>
-            </div>
-
-            <div class="portfolio-footer">
-
-              <div class="portfolio-doctor">
-                <span class="author-avatar">س</span>
-
-                <div>
-                  <strong>دکتر سارا احمدی</strong>
-                  <small>متخصص تغذیه</small>
-                </div>
-              </div>
-
-              <a href="#portfolio" aria-label="مشاهده نمونه‌کار">
-                ←
-              </a>
-
-            </div>
-
-          </div>
-
-        </article>
+          </article>
+        }
 
       </div>
+    }
+
+  </div>
+
+</section>
 
 
-      <div class="portfolio-note">
-        هر پزشک می‌تواند تصاویر، توضیحات و نمونه‌کارهای تخصصی
-        مربوط به فعالیت حرفه‌ای خود را در پروفایلش منتشر کند.
+
+    <!-- ================= DOCTORS ================= -->
+    <section class="medic-container" id="about">
+
+      <div class="section-heading-row mb-4">
+        <div>
+          <span class="section-tag">تیم درمان</span>
+          <h2>پزشکان متخصص کلینیک</h2>
+          <p class="section-description">
+            با پزشکان متخصص کلینیک آشنا شوید و سوابق و تخصص آنها را بررسی کنید.
+          </p>
+        </div>
       </div>
+
+      @if (doctorsLoading) {
+        <div class="text-center py-5">
+          <p class="text-muted">در حال بارگذاری لیست پزشکان...</p>
+        </div>
+      } @else if (doctors.length === 0) {
+        <div class="text-center py-4 text-muted">
+          در حال حاضر پزشکی ثبت نشده است.
+        </div>
+      } @else {
+        <div class="row g-4">
+          @for (doc of doctors; track doc.userGuid) {
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden doctor-card p-3">
+
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <img
+                    [src]="getAvatar(doc.avatarUrl)"
+                    [alt]="doc.title"
+                    class="rounded-circle shadow-sm"
+                    style="width: 75px; height: 75px; object-fit: cover;">
+
+                  <div>
+                    <h3 class="h5 mb-1 fw-bold">{{ doc.title }}</h3>
+
+                    <span class="badge bg-light text-primary border">
+                      {{ doc.specialization || doc.jobTitle || 'پزشک کلینیک' }}
+                    </span>
+                  </div>
+                </div>
+
+                @if (doc.bio) {
+                  <p class="text-muted small mb-3 text-truncate-3" style="line-height: 1.6;">
+                    {{ doc.bio }}
+                  </p>
+                }
+
+                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                  @if (doc.academicDegree) {
+                    <small class="text-secondary">
+                      🎓 {{ doc.academicDegree }}
+                    </small>
+                  } @else {
+                    <span></span>
+                  }
+
+                  <button
+                    type="button"
+                    class="medic-text-link small border-0 bg-transparent"
+                    (click)="openDoctorDetails(doc)"
+                    [attr.aria-label]="'مشاهده مشخصات ' + doc.title">
+                    مشاهده مشخصات ←
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          }
+        </div>
+      }
+
 
     </section>
 
+    @if (selectedDoctor; as doctor) {
+  <div
+    class="modal fade"
+    id="doctorDetailsModal"
+    tabindex="-1"
+    aria-labelledby="doctorDetailsModalLabel"
+    aria-hidden="true">
 
-    <!-- =================================================
-         NEW SECTION 3: DOCTOR REVIEWS
-    ================================================== -->
-    <section class="medic-band doctor-reviews-section"
-             id="doctor-reviews">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0 shadow" dir="rtl">
 
-      <div class="medic-container">
+        <div class="modal-header">
+          <h2 class="modal-title h5 fw-bold" id="doctorDetailsModalLabel">
+            مشخصات پزشک
+          </h2>
 
-        <div class="section-heading-row">
+          <button
+            type="button"
+            class="btn-close ms-0"
+            aria-label="بستن"
+            (click)="closeDoctorDetails()">
+          </button>
+        </div>
 
-          <div>
+        <div class="modal-body">
 
-            <span class="section-tag">اعتماد و رضایت</span>
+<div class="modal-profile-header mb-4"
+     style="display:flex!important;align-items:center;gap:22px;direction:ltr;padding:18px;border:1px solid var(--app-border);border-radius:20px;background:var(--app-card-bg);">
 
-            <h2>تجربه بیماران از پزشکان</h2>
+  <div class="modal-avatar"
+       style="flex:0 0 120px!important;width:120px!important;height:120px!important;overflow:hidden;border-radius:24px;direction:ltr;">
+    <img
+      [src]="getAvatar(doctor.avatarUrl)"
+      [alt]="doctor.title"
+      style="display:block!important;width:120px!important;height:120px!important;max-width:120px!important;max-height:120px!important;min-width:0!important;min-height:0!important;object-fit:cover!important;object-position:center 20%!important;border-radius:24px!important;border:3px solid var(--panel)!important;box-shadow:0 10px 24px rgba(8,116,84,.18);">
+  </div>
 
-            <p class="section-description">
-              نظرات و تجربه‌های مراجعه‌کنندگان درباره پزشکان کلینیک
-            </p>
+  <div class="modal-profile-info" style="flex:1 1 auto;min-width:0;direction:rtl;text-align:right;">
+    <h3 class="modal-doctor-name">{{ doctor.title }}</h3>
+
+    @if (doctor.specialization || doctor.jobTitle) {
+      <span class="modal-doctor-spec">
+        {{ doctor.specialization || doctor.jobTitle }}
+      </span>
+    }
+
+    @if (doctor.academicDegree) {
+      <p class="modal-doctor-degree">🎓 {{ doctor.academicDegree }}</p>
+    }
+  </div>
+
+</div>
+
+
+          @if (doctor.bio) {
+            <div class="mb-3">
+              <h4 class="h6 fw-bold">معرفی کوتاه</h4>
+              <p class="text-muted mb-0">{{ doctor.bio }}</p>
+            </div>
+          }
+
+          @if (doctor.aboutMe) {
+            <div class="mb-3">
+              <h4 class="h6 fw-bold">درباره پزشک</h4>
+              <p class="text-muted mb-0" style="white-space: pre-line;">
+                {{ doctor.aboutMe }}
+              </p>
+            </div>
+          }
+
+          <div class="row g-3">
+
+            @if (doctor.university) {
+              <div class="col-12 col-md-6">
+                <div class="border rounded-3 p-3 h-100">
+                  <strong class="d-block mb-1">دانشگاه</strong>
+                  <span>{{ doctor.university }}</span>
+                </div>
+              </div>
+            }
+
+            @if (doctor.licenseNumber) {
+              <div class="col-12 col-md-6">
+                <div class="border rounded-3 p-3 h-100">
+                  <strong class="d-block mb-1">شماره نظام / پروانه</strong>
+                  <span>{{ doctor.licenseNumber }}</span>
+                </div>
+              </div>
+            }
+
+            @if (doctor.phone) {
+              <div class="col-12 col-md-6">
+                <div class="border rounded-3 p-3 h-100">
+                  <strong class="d-block mb-1">تلفن ثابت</strong>
+                  <a [href]="'tel:' + doctor.phone" dir="ltr">
+                    {{ doctor.phone }}
+                  </a>
+                </div>
+              </div>
+            }
+
+            @if (doctor.cellPhone) {
+              <div class="col-12 col-md-6">
+                <div class="border rounded-3 p-3 h-100">
+                  <strong class="d-block mb-1">موبایل</strong>
+                  <a [href]="'tel:' + doctor.cellPhone" dir="ltr">
+                    {{ doctor.cellPhone }}
+                  </a>
+                </div>
+              </div>
+            }
+
+            @if (doctor.address) {
+              <div class="col-12">
+                <div class="border rounded-3 p-3">
+                  <strong class="d-block mb-1">آدرس مطب</strong>
+                  <span>{{ doctor.address }}</span>
+                </div>
+              </div>
+            }
 
           </div>
 
-          <a href="#doctor-reviews" class="outline-btn">
-            مشاهده همه نظرات
+@if (doctor.instagramId || doctor.telegramId || doctor.whatsAppId) {
+  <div class="mt-4">
+    <h4 class="h6 fw-bold mb-3">شبکه های اجتماعی</h4>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;direction:ltr;">
+
+      @if (doctor.instagramId) {
+        <a [href]="'https://instagram.com/' + doctor.instagramId.replace('@', '')"
+           target="_blank" rel="noopener noreferrer"
+           title="اینستاگرام" aria-label="اینستاگرام"
+           class="social-btn instagram"
+           style="display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;height:44px!important;min-width:44px!important;border-radius:13px;border:1px solid var(--app-border);background:var(--app-card-bg);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+               style="display:block!important;width:22px!important;height:22px!important;min-width:0!important;max-width:22px!important;color:var(--app-text-muted);">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+      }
+
+      @if (doctor.telegramId) {
+        <a [href]="'https://t.me/' + doctor.telegramId.replace('@', '')"
+           target="_blank" rel="noopener noreferrer"
+           title="تلگرام" aria-label="تلگرام"
+           class="social-btn telegram"
+           style="display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;height:44px!important;min-width:44px!important;border-radius:13px;border:1px solid var(--app-border);background:var(--app-card-bg);">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+               style="display:block!important;width:22px!important;height:22px!important;min-width:0!important;max-width:22px!important;color:var(--app-text-muted);">
+            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+          </svg>
+        </a>
+      }
+
+      @if (doctor.whatsAppId) {
+        <a [href]="'https://wa.me/' + doctor.whatsAppId.replace('+', '').replace(/\D/g, '')"
+           target="_blank" rel="noopener noreferrer"
+           title="واتساپ" aria-label="واتساپ"
+           class="social-btn whatsapp"
+           style="display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;height:44px!important;min-width:44px!important;border-radius:13px;border:1px solid var(--app-border);background:var(--app-card-bg);">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+               style="display:block!important;width:22px!important;height:22px!important;min-width:0!important;max-width:22px!important;color:var(--app-text-muted);">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.55-3.69 8.24-8.23 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/>
+          </svg>
+        </a>
+      }
+
+    </div>
+  </div>
+}
+
+
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="closeDoctorDetails()">
+            بستن
+          </button>
+
+          <a
+            href="#booking"
+            class="medic-btn"
+            (click)="bookAppointmentFromDoctorDetails($event)">
+            رزرو نوبت
             <span>←</span>
           </a>
-
-        </div>
-
-
-        <div class="doctor-reviews-grid">
-
-          <!-- Review 1 -->
-          <article class="doctor-review-card">
-
-            <div class="review-top">
-
-              <div class="review-stars" aria-label="امتیاز ۵ از ۵">
-                ★★★★★
-              </div>
-
-              <span class="review-verified">
-                ✓ نظر ثبت‌شده
-              </span>
-
-            </div>
-
-            <p class="review-text">
-              تجربه بسیار خوبی از مراجعه به ایشان داشتم.
-              با دقت به صحبت‌هایم گوش دادند و تمام مراحل
-              درمان را به‌خوبی توضیح دادند.
-            </p>
-
-            <div class="review-divider"></div>
-
-            <div class="review-doctor">
-
-              <div class="review-person">
-                <div class="review-avatar">م</div>
-
-                <div>
-                  <strong>مریم احمدی</strong>
-                  <small>مراجعه‌کننده</small>
-                </div>
-              </div>
-
-              <div class="review-target">
-                <small>نظر درباره پزشک</small>
-                <strong>دکتر محمد رضایی</strong>
-                <span>پزشک عمومی</span>
-              </div>
-
-            </div>
-
-            <time class="review-date">۱۴۰۵/۰۹/۰۱</time>
-
-          </article>
-
-
-          <!-- Review 2 -->
-          <article class="doctor-review-card">
-
-            <div class="review-top">
-
-              <div class="review-stars" aria-label="امتیاز ۵ از ۵">
-                ★★★★★
-              </div>
-
-              <span class="review-verified">
-                ✓ نظر ثبت‌شده
-              </span>
-
-            </div>
-
-            <p class="review-text">
-              برخورد بسیار حرفه‌ای و صمیمانه بود.
-              از توضیحات کامل و پیگیری روند درمان
-              کاملاً رضایت داشتم.
-            </p>
-
-            <div class="review-divider"></div>
-
-            <div class="review-doctor">
-
-              <div class="review-person">
-                <div class="review-avatar">ع</div>
-
-                <div>
-                  <strong>علی رضایی</strong>
-                  <small>مراجعه‌کننده</small>
-                </div>
-              </div>
-
-              <div class="review-target">
-                <small>نظر درباره پزشک</small>
-                <strong>دکتر مریم کریمی</strong>
-                <span>متخصص پوست</span>
-              </div>
-
-            </div>
-
-            <time class="review-date">۱۴۰۵/۰۸/۲۹</time>
-
-          </article>
-
-
-          <!-- Review 3 -->
-          <article class="doctor-review-card">
-
-            <div class="review-top">
-
-              <div class="review-stars" aria-label="امتیاز ۴ از ۵">
-                ★★★★☆
-              </div>
-
-              <span class="review-verified">
-                ✓ نظر ثبت‌شده
-              </span>
-
-            </div>
-
-            <p class="review-text">
-              مشاوره بسیار مفیدی دریافت کردم.
-              برنامه پیشنهادی ایشان کاربردی بود
-              و به تمام سؤالاتم پاسخ دادند.
-            </p>
-
-            <div class="review-divider"></div>
-
-            <div class="review-doctor">
-
-              <div class="review-person">
-                <div class="review-avatar">ن</div>
-
-                <div>
-                  <strong>نگار محمدی</strong>
-                  <small>مراجعه‌کننده</small>
-                </div>
-              </div>
-
-              <div class="review-target">
-                <small>نظر درباره پزشک</small>
-                <strong>دکتر سارا احمدی</strong>
-                <span>متخصص تغذیه</span>
-              </div>
-
-            </div>
-
-            <time class="review-date">۱۴۰۵/۰۸/۲۵</time>
-
-          </article>
-
-        </div>
-
-
-        <div class="reviews-footer-note">
-          <span>★</span>
-          نظرات پس از بررسی و تأیید، در صفحه پزشک و صفحه اصلی نمایش داده می‌شوند.
         </div>
 
       </div>
+    </div>
+  </div>
+}
 
-    </section>
+
+
+
+<!-- =================================================
+     NEW SECTION 1: ARTICLES (اسکرول افقی)
+================================================== -->
+<section class="medic-band articles-section" id="articles">
+
+  <div class="medic-container">
+
+    <div class="section-heading-row">
+
+      <div>
+        <span class="section-tag">دانش و سلامت</span>
+        <h2>مجله پزشکی مدیککر</h2>
+
+        <p class="section-description">
+          تازهترین مقالات و مطالب آموزشی منتشرشده توسط پزشکان عضو کلینیک
+        </p>
+      </div>
+
+      <div class="articles-nav-group"
+           style="display:flex; align-items:center; gap:10px; flex:0 0 auto;">
+
+        <button
+          type="button"
+          (click)="scrollArticles(-1)"
+          aria-label="مقالات قبلی"
+          style="width:46px; height:46px; padding:0; display:inline-flex;
+                 align-items:center; justify-content:center; cursor:pointer;
+                 border-radius:50%; border:1px solid var(--line);
+                 background:var(--panel); color:var(--ink);
+                 box-shadow:0 8px 20px rgba(8,116,84,.16);
+                 transition:background-color .2s, color .2s, border-color .2s, transform .15s;">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+               stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round"
+               style="display:block;">
+            <polyline points="9 6 15 12 9 18"></polyline>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          (click)="scrollArticles(1)"
+          aria-label="مقالات بعدی"
+          style="width:46px; height:46px; padding:0; display:inline-flex;
+                 align-items:center; justify-content:center; cursor:pointer;
+                 border-radius:50%; border:1px solid var(--line);
+                 background:var(--panel); color:var(--ink);
+                 box-shadow:0 8px 20px rgba(8,116,84,.16);
+                 transition:background-color .2s, color .2s, border-color .2s, transform .15s;">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+               stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round"
+               style="display:block; transform:rotate(180deg);">
+            <polyline points="9 6 15 12 9 18"></polyline>
+          </svg>
+        </button>
+
+      </div>
+
+
+    </div>
+
+
+    @if (articlesLoading) {
+      <div class="text-center py-4">
+        <p class="text-muted mb-0">در حال دریافت مقالات...</p>
+      </div>
+    } @else if (articles.length === 0) {
+      <div class="text-center py-4">
+        <p class="text-muted mb-0">
+          در حال حاضر مقالهای برای نمایش منتشر نشده است.
+        </p>
+      </div>
+    } @else {
+      <div class="articles-track" #articlesTrack
+     style="display:flex; flex-direction:row; flex-wrap:nowrap; gap:24px; width:100%;
+            overflow-x:auto; overflow-y:hidden; padding:6px 2px 22px;
+            scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch;">
+
+
+        @for (article of articles; track article.guid) {
+          <article class="article-card"
+         style="flex:0 0 clamp(270px,30vw,360px); width:clamp(270px,30vw,360px);
+                max-width:none; min-width:0; margin:0; display:flex; flex-direction:column;
+                scroll-snap-align:start; box-sizing:border-box;">
+
+<div class="article-image" style="position:relative; width:100%; height:190px; overflow:hidden; border-radius:18px 18px 0 0;">
+  <img [src]="getArticleCoverUrl(article.coverImageUrl)"
+       [alt]="article.coverImageAlt || article.title"
+       loading="lazy"
+       style="display:block; width:100%; height:100%; object-fit:cover; object-position:center;" />
+
+
+              @if (article.categoryTitle) {
+                <span class="article-category">{{ article.categoryTitle }}</span>
+              }
+            </div>
+
+            <div class="article-body">
+              <div class="article-meta">
+                <time [attr.datetime]="article.publishedAt">
+                  {{ formatArticleDate(article.publishedAt) }}
+                </time>
+              </div>
+
+              <h3>{{ article.title }}</h3>
+
+              @if (article.summary) {
+                <p>{{ article.summary }}</p>
+              }
+
+              <div class="article-author">
+                <div class="author-avatar">
+                  {{ getArticleInitial(article.title) }}
+                </div>
+
+                <a
+                  class="article-link"
+                  [routerLink]="['/articles', article.slug]"
+                  [attr.aria-label]="'مطالعه مقاله ' + article.title">
+                  مطالعه ←
+                </a>
+              </div>
+            </div>
+          </article>
+        }
+
+      </div>
+    }
+
+
+
+    <div class="section-bottom-note">
+      <span class="note-icon">✎</span>
+
+      <p>
+        پزشکان عضو مدیککر میتوانند مقالات تخصصی و آموزشی
+        خود را از طریق پنل کاربری منتشر کنند.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =================================================
+     GALLERY / PORTFOLIO (اسکرول افقی)
+================================================== -->
+<section class="medic-container portfolio-section" id="portfolio">
+
+  <div class="section-heading-row">
+
+    <div>
+      <span class="section-tag">تجربه و تخصص</span>
+
+      <h2>نمونه کارهای پزشکان</h2>
+
+      <p class="section-description">
+        آشنایی با تجربهها و فعالیتهای تخصصی پزشکان مدیککر
+      </p>
+    </div>
+
+    <!-- دکمههای پیمایش افقی (جای «مشاهده همه») -->
+    <div class="articles-nav-group galleries-nav-group"
+         style="display:flex; align-items:center; gap:10px; flex:0 0 auto;">
+
+      <button
+        type="button"
+        (click)="scrollGalleries(-1)"
+        aria-label="نمونه کارهای قبلی"
+        style="width:46px; height:46px; padding:0; display:inline-flex;
+               align-items:center; justify-content:center; cursor:pointer;
+               border-radius:50%; border:1px solid var(--line);
+               background:var(--panel); color:var(--ink);
+               box-shadow:0 8px 20px rgba(8,116,84,.16);
+               transition:background-color .2s, color .2s, border-color .2s, transform .15s;">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+             stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round"
+             style="display:block;">
+          <polyline points="9 6 15 12 9 18"></polyline>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        (click)="scrollGalleries(1)"
+        aria-label="نمونه کارهای بعدی"
+        style="width:46px; height:46px; padding:0; display:inline-flex;
+               align-items:center; justify-content:center; cursor:pointer;
+               border-radius:50%; border:1px solid var(--line);
+               background:var(--panel); color:var(--ink);
+               box-shadow:0 8px 20px rgba(8,116,84,.16);
+               transition:background-color .2s, color .2s, border-color .2s, transform .15s;">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+             stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round"
+             style="display:block; transform:rotate(180deg);">
+          <polyline points="9 6 15 12 9 18"></polyline>
+        </svg>
+      </button>
+
+    </div>
+
+  </div>
+
+
+  @if (galleriesLoading) {
+    <div class="text-center py-4">
+      <p class="text-muted mb-0">
+        در حال دریافت نمونه کارها...
+      </p>
+    </div>
+  } @else if (galleries.length === 0) {
+    <div class="text-center py-4">
+      <p class="text-muted mb-0">
+        در حال حاضر نمونهکاری برای نمایش ثبت نشده است.
+      </p>
+    </div>
+  } @else {
+
+    <div class="galleries-track" #galleriesTrack
+         style="display:flex; flex-direction:row; flex-wrap:nowrap; gap:24px; width:100%;
+                overflow-x:auto; overflow-y:hidden; padding:6px 2px 22px;
+                scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch;">
+
+      @for (gallery of galleries; track gallery.guid; let index = $index) {
+        <article class="portfolio-card"
+                 style="flex:0 0 clamp(270px,30vw,360px); width:clamp(270px,30vw,360px);
+                        max-width:none; min-width:0; margin:0; display:flex; flex-direction:column;
+                        scroll-snap-align:start; box-sizing:border-box;">
+
+          <div class="portfolio-image">
+
+            <img
+              [src]="getGalleryImageUrl(gallery.imageUrl)"
+              [alt]="gallery.imageAlt || gallery.title"
+              loading="lazy"
+            />
+
+            @if (gallery.categoryTitle) {
+              <span class="portfolio-label">
+                {{ gallery.categoryTitle }}
+              </span>
+            }
+
+            <span class="portfolio-number">
+              {{ getGalleryNumber(index) }}
+            </span>
+
+          </div>
+
+          <div class="portfolio-content">
+
+            <div>
+              <h3>{{ gallery.title }}</h3>
+
+              @if (gallery.description) {
+                <p>{{ gallery.description }}</p>
+              } @else {
+                <p>
+                  جزئیات و تصاویر این نمونهکار را مشاهده کنید.
+                </p>
+              }
+            </div>
+
+            <div class="portfolio-footer">
+
+              <span class="portfolio-category-text">
+                {{ gallery.categoryTitle || 'نمونهکار تخصصی' }}
+              </span>
+
+<button
+  type="button"
+  class="portfolio-open-btn"
+  (click)="openGalleryImages(gallery)"
+  [attr.aria-label]="'مشاهده تصاویر ' + gallery.title"
+  style="display:inline-flex!important; align-items:center!important; gap:6px!important;
+         padding:0!important; margin:0!important;
+         border:0!important; border-radius:0!important;
+         background:transparent!important; background-image:none!important;
+         box-shadow:none!important; outline:none!important;
+         color:var(--accent,#18c39a)!important;
+         font-family:inherit!important; font-size:.88rem!important; font-weight:700!important;
+         line-height:1.4!important; cursor:pointer!important;
+         text-decoration:none!important; width:auto!important; height:auto!important;
+         min-width:0!important; min-height:0!important;
+         transform:none!important;
+         transition:color .2s ease, opacity .2s ease!important;">
+  مشاهده
+  <span aria-hidden="true"
+        style="display:inline-block!important; color:var(--accent,#18c39a)!important;
+               transition:transform .2s ease!important;">←</span>
+</button>
+
+
+
+            </div>
+
+          </div>
+
+        </article>
+      }
+
+    </div>
+  }
+
+  <div class="portfolio-note">
+    تصاویر و نمونه کارهای فعال، بر اساس ترتیب نمایش تعیینشده در پنل مدیریت نمایش داده میشوند.
+  </div>
+
+</section>
+
+<!-- =================================================
+     MODAL: تصاویر نمونهکار (استایل inline)
+================================================== -->
+@if (galleryModalOpen) {
+  <div class="gallery-modal-backdrop"
+       (click)="closeGalleryImages()"
+       style="position:fixed; top:0; right:0; bottom:0; left:0; z-index:2147483000;
+              display:flex; align-items:center; justify-content:center; padding:20px;
+              direction:rtl; background:rgba(6,18,14,.78); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);">
+
+    <div class="gallery-modal"
+         role="dialog"
+         aria-modal="true"
+         [attr.aria-label]="'تصاویر ' + (galleryModalGallery?.title || 'نمونهکار')"
+         (click)="$event.stopPropagation()"
+         style="width:min(1040px,100%); max-height:88vh; overflow-y:auto; padding:22px;
+                background:var(--panel,#14212b); color:var(--ink,#e8eef3);
+                border:1px solid var(--line,#2a3b48); border-radius:24px;
+                box-shadow:0 30px 80px rgba(0,0,0,.55);">
+
+      <div class="gallery-modal-head"
+           style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:18px;">
+
+        <div class="gallery-modal-titles">
+          <span class="gallery-modal-tag"
+                style="display:inline-block; margin-bottom:6px; font-size:.78rem; color:var(--accent,#18c39a);">
+            {{ galleryModalGallery?.categoryTitle || 'نمونهکار تخصصی' }}
+          </span>
+          <h3 style="margin:0; font-size:1.25rem; font-weight:700; color:var(--ink,#e8eef3);">
+            {{ galleryModalGallery?.title }}
+          </h3>
+        </div>
+
+        <button
+          type="button"
+          class="gallery-modal-close"
+          (click)="closeGalleryImages()"
+          aria-label="بستن"
+          style="flex:0 0 auto; width:40px; height:40px; padding:0;
+                 display:inline-flex; align-items:center; justify-content:center;
+                 border-radius:50%; border:1px solid var(--line,#2a3b48);
+                 background:transparent; color:var(--ink,#e8eef3);
+                 font-size:1rem; line-height:1; cursor:pointer;">
+          ✕
+        </button>
+      </div>
+
+      @if (galleryModalImages.length === 0) {
+        <p class="gallery-modal-empty"
+           style="margin:20px 0; text-align:center; color:var(--ink-soft,#93a4b1);">
+          تصویری برای این نمونهکار ثبت نشده است.
+        </p>
+      } @else {
+        <div class="gallery-modal-grid"
+             style="display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:14px;">
+
+          @for (img of galleryModalImages; track $index) {
+            <button
+              type="button"
+              class="gallery-thumb"
+              (click)="openLightbox($index)"
+              [attr.aria-label]="'بزرگنمایی تصویر ' + ($index + 1)"
+              style="position:relative; aspect-ratio:1 / 1; width:100%; padding:0;
+                     overflow:hidden; border:1px solid var(--line,#2a3b48);
+                     border-radius:16px; background:var(--wash,#1b2b36);
+                     cursor:zoom-in; box-sizing:border-box;">
+              <img
+                [src]="img.imageUrl"
+                [alt]="img.imageAlt || galleryModalGallery?.title || 'نمونهکار'"
+                loading="lazy"
+                style="display:block; width:100%; height:100%; object-fit:cover; object-position:center; border:0; border-radius:0;"
+              />
+            </button>
+          }
+
+        </div>
+      }
+
+    </div>
+  </div>
+}
+
+
+<!-- =================================================
+     LIGHTBOX: نمایش بزرگ تصویر (استایل inline)
+================================================== -->
+@if (lightboxOpen && currentLightboxImage) {
+  <div class="gallery-lightbox"
+       (click)="closeLightbox()"
+       style="position:fixed; top:0; right:0; bottom:0; left:0; z-index:2147483001;
+              display:flex; align-items:center; justify-content:center;
+              padding:70px 84px; direction:rtl; background:rgba(3,10,8,.95);">
+
+    <button
+      type="button"
+      class="lb-close"
+      (click)="$event.stopPropagation(); closeLightbox()"
+      aria-label="بستن نمایش بزرگ"
+      style="position:absolute; top:20px; right:24px; width:44px; height:44px; padding:0;
+             display:inline-flex; align-items:center; justify-content:center;
+             border-radius:50%; border:1px solid rgba(255,255,255,.22);
+             background:rgba(255,255,255,.08); color:#fff; font-size:1.05rem;
+             line-height:1; cursor:pointer;">
+      ✕
+    </button>
+
+    @if (galleryModalImages.length > 1) {
+      <button
+        type="button"
+        class="lb-arrow lb-next"
+        (click)="$event.stopPropagation(); nextLightbox()"
+        aria-label="تصویر بعدی"
+        style="position:absolute; top:50%; left:24px; transform:translateY(-50%);
+               width:52px; height:52px; padding:0; display:inline-flex;
+               align-items:center; justify-content:center; border-radius:50%;
+               border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08);
+               color:#fff; cursor:pointer;">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none"
+             stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" style="display:block;">
+          <polyline points="15 6 9 12 15 18"></polyline>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="lb-arrow lb-prev"
+        (click)="$event.stopPropagation(); prevLightbox()"
+        aria-label="تصویر قبلی"
+        style="position:absolute; top:50%; right:24px; transform:translateY(-50%);
+               width:52px; height:52px; padding:0; display:inline-flex;
+               align-items:center; justify-content:center; border-radius:50%;
+               border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08);
+               color:#fff; cursor:pointer;">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none"
+             stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" style="display:block;">
+          <polyline points="9 6 15 12 9 18"></polyline>
+        </svg>
+      </button>
+    }
+
+    <img
+      class="lb-image"
+      [src]="currentLightboxImage.imageUrl"
+      [alt]="currentLightboxImage.imageAlt || galleryModalGallery?.title || 'تصویر نمونهکار'"
+      (click)="$event.stopPropagation()"
+      style="display:block; width:auto; height:auto; max-width:100%; max-height:100%;
+             object-fit:contain; border-radius:14px; border:0;
+             box-shadow:0 20px 60px rgba(0,0,0,.6); cursor:default;"
+    />
+
+    <span class="lb-counter"
+          style="position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+                 padding:6px 16px; border-radius:999px; background:rgba(0,0,0,.55);
+                 color:#fff; font-size:.82rem; direction:ltr;">
+      {{ lightboxIndex + 1 }} / {{ galleryModalImages.length }}
+    </span>
+
+  </div>
+}
+
+
+
+<!-- =================================================
+     NEW SECTION 3: DOCTOR REVIEWS
+================================================== -->
+<app-doctor-reviews-section [doctors]="doctors"></app-doctor-reviews-section>
+
+<!-- <section class="medic-band doctor-reviews-section" id="doctor-reviews">
+
+  <div class="medic-container">
+
+    <div class="section-heading-row">
+      <div>
+        <span class="section-tag">اعتماد و رضایت</span>
+        <h2>تجربه بیماران از پزشکان</h2>
+        <p class="section-description">
+          نظرات و تجربههای مراجعهکنندگان درباره پزشکان کلینیک
+        </p>
+      </div>
+
+      <a href="#doctor-reviews" class="outline-btn">
+        مشاهده همه نظرات
+        <span>←</span>
+      </a>
+    </div>
+
+    @if (reviewsLoading) {
+      <div class="text-center py-4">
+        <p class="text-muted mb-0">در حال بارگذاری نظرات مراجعین...</p>
+      </div>
+    } @else if (reviews.length === 0) {
+      <div class="text-center py-4">
+        <p class="text-muted mb-0">هنوز نظری برای نمایش ثبت و تأیید نشده است.</p>
+      </div>
+    } @else {
+      <div class="doctor-reviews-grid">
+        @for (review of reviews; track review.guid) {
+          <article class="doctor-review-card">
+
+            <div class="review-top">
+              <div class="review-stars" [attr.aria-label]="'امتیاز ' + review.rating + ' از ۵'">
+                {{ getStars(review.rating) }}
+              </div>
+
+              <span class="review-verified">
+                ✓ نظر ثبتشده
+              </span>
+            </div>
+
+            <p class="review-text">
+              {{ review.text }}
+            </p>
+
+            <div class="review-divider"></div>
+
+            <div class="review-doctor">
+              <div class="review-person">
+                <div class="review-avatar">
+                  {{ getUserInitial(review.userFullName) }}
+                </div>
+
+                <div>
+                  <strong>{{ review.userFullName || 'مراجعهکننده' }}</strong>
+                  <small>مراجعهکننده</small>
+                </div>
+              </div>
+
+              <div class="review-target">
+                <small>نظر درباره پزشک</small>
+                <strong>{{ review.doctorTitle || 'پزشک کلینیک' }}</strong>
+              </div>
+            </div>
+
+            <time class="review-date" [attr.datetime]="review.created">
+              {{ formatDate(review.created) }}
+            </time>
+
+          </article>
+        }
+      </div>
+    }
+
+    <div class="reviews-footer-note">
+      <span>★</span>
+      نظرات پس از بررسی و تأیید، در صفحه پزشک و صفحه اصلی نمایش داده میشوند.
+    </div>
+
+  </div>
+
+</section> -->
+
 
 
     <!-- ================= CLINIC REVIEWS ================= -->
-    <section class="medic-band clinic-reviews-section">
+    <!-- <section class="medic-band clinic-reviews-section">
 
       <div class="medic-container">
 
-        <span class="section-tag">از نگاه مراجعه‌کنندگان</span>
+        <span class="section-tag">از نگاه مراجعهکنندگان</span>
 
-        <h2>تجربه مراجعه به مدیک‌کر</h2>
+        <h2>تجربه مراجعه به مدیککر</h2>
 
         <div class="medic-cards">
 
           <blockquote class="review-card">
             <p>
-              «خدمات بسیار عالی و پزشکان کاملاً حرفه‌ای.
+              «خدمات بسیار عالی و پزشکان کاملاً حرفهای.
               بسیار راضی هستم.»
             </p>
             <cite>مریم احمدی</cite>
@@ -748,7 +1124,7 @@
 
           <blockquote class="review-card">
             <p>
-              «پزشک خیلی مراقب بود و راحت‌ترین تجربه بود.»
+              «پزشک خیلی مراقب بود و راحتترین تجربه بود.»
             </p>
             <cite>بهمن رسولی</cite>
           </blockquote>
@@ -756,7 +1132,7 @@
           <blockquote class="review-card">
             <p>
               «خدمات بسیار خوب و تیم بسیار حمایتی.
-              توصیه می‌کنم!»
+              توصیه میکنم!»
             </p>
             <cite>لورا خانجانی</cite>
           </blockquote>
@@ -765,16 +1141,18 @@
 
       </div>
 
-    </section>
+    </section> -->
 
 
     <!-- ================= BOOKING ================= -->
-    <section class="medic-container medic-split booking-section"
+  <app-booking-form [doctors]="doctors" [doctorsLoading]="doctorsLoading"></app-booking-form>
+
+    <!-- <section class="medic-container medic-split booking-section"
              id="booking">
 
       <div class="section-content">
 
-        <span class="section-tag">نوبت‌دهی</span>
+        <span class="section-tag">نوبتدهی</span>
 
         <h2>برای ویزیت درخواست بدهید</h2>
 
@@ -847,7 +1225,7 @@
 
       </form>
 
-    </section>
+    </section> -->
 
   </main>
 

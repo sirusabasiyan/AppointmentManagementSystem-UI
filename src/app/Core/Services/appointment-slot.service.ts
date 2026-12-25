@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import {
   AppointmentSlotDetailDto,
+  AppointmentSlotDto,
   AppointmentSlotListItemDto,
   BatchCreateAppointmentSlotsDto,
   SaveAppointmentSlotDto
@@ -51,5 +52,13 @@ export class AppointmentSlotService {
 
   createBatch(profileGuid: string, dto: BatchCreateAppointmentSlotsDto): Observable<any> {
     return this.http.post(`${this.apiUrl}/profile/${profileGuid}/batch`, dto);
+  }
+
+  getPublicDay(profileGuid: string, date: string): Observable<AppointmentSlotDto[]> {
+    const params = new HttpParams().set('date', date);
+    return this.http.get<AppointmentSlotDto[]>(
+      `${this.apiUrl}/public/${profileGuid}`,
+      { params }
+    );
   }
 }

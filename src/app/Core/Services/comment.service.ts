@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { CommentDto, CreateCommentDto, UpdateCommentStatusDto } from '../../models/comment.model';
+import { CommentDto, CreateCommentDto, PublicCommentDto, UpdateCommentStatusDto } from '../../models/comment.model';
 
 @Injectable({
   providedIn: 'root'
@@ -61,4 +61,13 @@ export class CommentService {
   delete(id: string): Observable<any> {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
+
+  /**
+   * دریافت نظرات تایید شده عمومی برای صفحه اصلی
+   */
+  getPublicReviews(take: number = 3): Observable<PublicCommentDto[]> {
+    const params = new HttpParams().set('take', take.toString());
+    return this.http.get<PublicCommentDto[]>(`${this.apiUrl}/public-reviews`, { params });
+  }
+
 }

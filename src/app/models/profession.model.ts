@@ -24,3 +24,11 @@ export interface ProfessionMessageResponse {
 export interface CreateProfessionResponse extends ProfessionMessageResponse {
   id: string;
 }
+
+export interface PublicProfessionDto {
+  guid: string;
+  profileGuid: string;
+  title: string;
+  durationMinutes: number;
+  price: number;
+}

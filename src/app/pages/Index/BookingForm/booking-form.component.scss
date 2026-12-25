@@ -1,0 +1,81 @@
+.slot-area {
+  width: 100%;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.slot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid #198754;
+  background: #eafaf1;
+  color: #146c43;
+  cursor: pointer;
+  transition: all .2s ease;
+  font-family: inherit;
+
+  &:hover:not(:disabled) {
+    background: #198754;
+    color: #fff;
+  }
+
+  &.is-selected {
+    background: #198754;
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, .25);
+  }
+
+  // حالت رزرو شده در انتظار تایید (نارنجی)
+  &.is-pending, &.is-reserved {
+    border-color: #f59e0b;
+    background: #fffbeb;
+    color: #b45309;
+    cursor: not-allowed;
+    opacity: .9;
+  }
+
+  // حالت تایید شده (طوسی/خاکستری غیرفعال)
+  &.is-confirmed {
+    border-color: #ced4da;
+    background: #e9ecef;
+    color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.85;
+  }
+
+}
+
+
+.slot-time {
+  font-weight: 700;
+  direction: ltr;
+}
+
+.slot-profession {
+  font-size: 12px;
+  opacity: .85;
+}
+
+.slot-status {
+  font-size: 11px;
+}
+
+.slot-empty {
+  margin: 0;
+  color: #6c757d;
+  font-size: 14px;
+}
+
+@media (max-width: 576px) {
+  .slot-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

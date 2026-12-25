@@ -35,3 +35,27 @@ export interface BatchCreateAppointmentSlotsDto {
 }
 
 
+export interface AppointmentSlotDto {
+  guid: string;
+  professionId: string;
+  professionTitle: string;
+  slotDate: string;
+  startTime: string;
+  endTime: string;
+  isReserved: boolean;
+  statusGKey?: number;   // کد وضعیت (مثلاً 101 یا 102)
+  statusTitle?: string;  // عنوان وضعیت (مثلاً "تایید شده")
+  created: string;
+}
+
+
+export interface BookAppointmentDto {
+  appointmentSlotId: string;
+  patientNote?: string | null;
+}
+
+
+export interface BookAppointmentResult {
+  id: string;
+  message: string;
+}

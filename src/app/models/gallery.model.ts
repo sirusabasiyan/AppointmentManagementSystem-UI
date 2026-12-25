@@ -43,3 +43,13 @@ export interface GalleryUploadResponse {
   message: string;
   images: GalleryImageItemDto[];
 }
+
+export interface PublicGalleryDto {
+  guid: string;
+  title: string;
+  description?: string | null;
+  categoryTitle?: string | null;
+  imageUrl?: string | null;
+  imageAlt?: string | null;
+  displayOrder: number;
+}

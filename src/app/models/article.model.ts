@@ -24,3 +24,14 @@ export interface SaveArticleDto {
   content?: string;
   coverImageAlt?: string;
 }
+
+export interface PublicArticleDto {
+  guid: string;
+  title: string;
+  slug: string;
+  summary?: string;
+  coverImageUrl?: string;
+  coverImageAlt?: string;
+  categoryTitle?: string;
+  publishedAt: string;
+}

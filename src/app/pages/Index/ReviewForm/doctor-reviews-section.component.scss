@@ -1,0 +1,275 @@
+:host {
+  display: block;
+}
+
+.doctor-reviews-section {
+  direction: rtl;
+  padding: 3rem 0;
+}
+
+/* اسکرول افقی نظرات */
+.reviews-horizontal-scroll {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding-bottom: 1.5rem;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    &:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+  }
+}
+
+/* کارت‌های نظرات */
+.doctor-review-card-scroll {
+  flex: 0 0 340px;
+  background: var(--medic-card-bg, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--medic-border, rgba(255, 255, 255, 0.1));
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backdrop-filter: blur(8px);
+
+  @media (max-width: 576px) {
+    flex: 0 0 280px;
+  }
+
+    /* باکس پاسخ پزشک */
+  .doctor-reply-box {
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    background: rgba(13, 148, 136, 0.12);
+    border-right: 3px solid #0d9488;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+
+    .reply-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #2dd4bf;
+      margin-bottom: 0.35rem;
+      font-size: 0.82rem;
+
+      .badge-icon {
+        font-size: 0.95rem;
+      }
+    }
+
+    .reply-text {
+      color: var(--medic-text, rgba(255, 255, 255, 0.9));
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+
+    .review-stars {
+      color: #f59e0b;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+    }
+
+    .review-verified {
+      font-size: 0.75rem;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.5rem;
+    }
+  }
+
+  .review-text {
+    font-size: 0.92rem;
+    color: var(--medic-text, rgba(255, 255, 255, 0.88));
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .review-divider {
+    height: 1px;
+    background: var(--medic-border, rgba(255, 255, 255, 0.08));
+    margin: 0.75rem 0;
+  }
+
+  .review-doctor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .review-person {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+
+      .review-avatar {
+        width: 38px;
+        height: 38px;
+        background: rgba(99, 102, 241, 0.2);
+        color: #818cf8;
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+
+      strong {
+        color: var(--medic-heading, #ffffff);
+      }
+    }
+
+    .review-target {
+      color: var(--medic-heading, #ffffff);
+    }
+  }
+
+  .review-date {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--medic-muted, rgba(255, 255, 255, 0.5));
+  }
+}
+
+/* باکس فرم ثبت دیدگاه */
+.add-review-box {
+  background: var(--medic-card-bg, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--medic-border, rgba(255, 255, 255, 0.12));
+  border-radius: 1.25rem;
+  padding: 2.25rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  margin: 0 auto;
+  backdrop-filter: blur(10px);
+
+  .add-review-header {
+    h3 {
+      color: var(--medic-heading, #ffffff);
+      font-size: 1.4rem;
+    }
+    p {
+      color: var(--medic-muted, rgba(255, 255, 255, 0.65));
+    }
+  }
+
+  .form-label {
+    color: var(--medic-heading, #f1f5f9);
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  /* کنترل‌های ورودی متناسب با دارک‌مود */
+  .form-select,
+  .form-control {
+    background-color: var(--medic-input-bg, rgba(15, 23, 42, 0.6));
+    border: 1px solid var(--medic-border, rgba(255, 255, 255, 0.15));
+    color: #ffffff;
+    border-radius: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    transition: all 0.2s ease-in-out;
+
+    &:focus {
+      background-color: var(--medic-input-bg-focus, rgba(15, 23, 42, 0.85));
+      border-color: #0d9488;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+      color: #ffffff;
+    }
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    option {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+  }
+}
+
+/* ستاره‌های انتخاب امتیاز */
+.stars-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 42px;
+
+  .stars-container {
+    display: inline-flex;
+    flex-direction: row-reverse;
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.85rem;
+      color: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 2px;
+      transition: color 0.15s ease, transform 0.1s;
+
+      &:hover {
+        transform: scale(1.15);
+      }
+
+      &.active,
+      &:hover,
+      &:hover ~ .star-btn {
+        color: #f59e0b;
+      }
+    }
+  }
+
+  .rating-indicator {
+    font-size: 0.9rem;
+    color: var(--medic-heading, #e2e8f0);
+    font-weight: 600;
+  }
+}
+
+/* دکمه ثبت فرم */
+.submit-btn {
+  background-color: #0d9488;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.7rem 1.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #0f766e;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.4);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}

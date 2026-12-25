@@ -20,6 +20,7 @@ import { CommentComponent } from './pages/Comment/comment.component';
 import { ProfessionComponent } from './pages/Profession/profession.component';
 import { AppointmentSlotComponent } from './pages/AppointmentSlot/appointment-slot.component';
 import { AppointmentComponent } from './pages/Appointment/appointment.component';
+import { ArticleDetailsComponent } from './pages/ArticleDetails/article-details.component';
 
 const routes: Routes = [
   // صفحه لاگین (بدون گارد برای مهمان)
@@ -27,6 +28,11 @@ const routes: Routes = [
 
     // صفحه اصلی سایت (بدون سایدبار ادمین)
   { path: 'index', component: IndexComponent },
+
+  { 
+    path: 'articles/:slug', component: ArticleDetailsComponent
+  },
+
 
   // مسیرهای محافظت‌شده پنل ادمین
   {
@@ -120,6 +126,7 @@ const routes: Routes = [
 
 
 
+
       // اگر کاربر آدرس /admin را به تنهایی در مرورگر زد:
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
@@ -133,7 +140,12 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [
+    RouterModule.forRoot(routes, {
+      anchorScrolling: 'enabled',
+      scrollPositionRestoration: 'enabled'
+    })
+  ],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

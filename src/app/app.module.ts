@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule, DatePipe } from '@angular/common';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms'; // <-- اضافه شدن ReactiveFormsModule
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
@@ -59,6 +59,9 @@ import { AppointmentSlotComponent } from './pages/AppointmentSlot/appointment-sl
 import { AppointmentSlotFormComponent } from './pages/AppointmentSlot/AppointmentSlotForm/appointment-slot-form.component';
 import { AppointmentComponent } from './pages/Appointment/appointment.component';
 import { AppointmentDetailModalComponent } from './pages/Appointment/AppointmentDetailModal/appointment-detail-modal.component';
+import { ArticleDetailsComponent } from './pages/ArticleDetails/article-details.component';
+import { BookingFormComponent } from './pages/Index/BookingForm/booking-form.component';
+import { DoctorReviewsSectionComponent } from './pages/Index/ReviewForm/doctor-reviews-section.component';
 
 @NgModule({
   declarations: [
@@ -90,22 +93,26 @@ import { AppointmentDetailModalComponent } from './pages/Appointment/Appointment
     AppointmentSlotComponent,
     AppointmentSlotFormComponent,
     AppointmentComponent,
-    AppointmentDetailModalComponent
+    AppointmentDetailModalComponent,
+    ArticleDetailsComponent
+    // DoctorReviewsSectionComponent از اینجا برداشته شد چون standalone است
   ],
   imports: [
     BrowserModule,
-    CommonModule,       // <-- ضروری برای دایرکتیوهای پایه و پایپ‌ها (date، ngClass و غیره)
+    CommonModule,
     AppRoutingModule,
-    FormsModule,        // <-- ضروری برای [(ngModel)] و نگه‌داشت فرم‌ها
-    ReactiveFormsModule, // <-- ضروری برای فرم‌های واکنشی و اعتبارسنجی‌ها
+    FormsModule,
+    ReactiveFormsModule,
     ToastModule,
     BrowserAnimationsModule,
     DialogModule,
-    // Standalone Components
+    // Standalone Components:
     GenericTableComponent,
     AppDropdownComponent,
     PersianDatePickerComponent,
-    LoadingComponent
+    LoadingComponent,
+    BookingFormComponent,
+    DoctorReviewsSectionComponent // <-- اینجا قرار می‌گیرد
   ],
   providers: [
     DatePipe,

@@ -6,6 +6,7 @@ import {
   ProfessionDetailDto,
   ProfessionListItemDto,
   ProfessionMessageResponse,
+  PublicProfessionDto,
   SaveProfessionDto
 } from '../../models/profession.model';
 
@@ -16,6 +17,16 @@ export class ProfessionService {
   private readonly apiUrl = 'http://localhost:5045/api/Profession';
 
   constructor(private http: HttpClient) {}
+
+  getPublicServices(take: number = 3): Observable<PublicProfessionDto[]> {
+    const params = new HttpParams().set('take', take);
+
+    return this.http.get<PublicProfessionDto[]>(
+      `${this.apiUrl}/public`,
+      { params }
+    );
+  }
+
 
   getAll(
     profileGuid: string,
